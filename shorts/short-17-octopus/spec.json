@@ -1,0 +1,35 @@
+{
+  "title": "The Octopus Heart",
+  "scenes": [
+    {
+      "type": "hook",
+      "title": ["The Octopus Heart", "A surprising fact"],
+      "say": "An octopus has three hearts. Two pump blood through its gills, and one pumps blood to the rest of its body."
+    },
+    {
+      "type": "number",
+      "value": 3,
+      "label": "Hearts",
+      "kicker": "How many?",
+      "stamp": "HEARTS",
+      "say": "Three hearts is a lot for a creature that's only about the size of a dinner plate."
+    },
+    {
+      "type": "compare",
+      "bars": [
+        {"label": "GILL HEARTS", "value": 2},
+        {"label": "BODY HEART", "value": 1}
+      ],
+      "unit": "hearts",
+      "kicker": "Which one?",
+      "stamp": "GILLS > BODY",
+      "say": "Two of those hearts work only for the gills, while one pumps blood to the rest of the body."
+    },
+    {
+      "type": "statement",
+      "text": ["The octopus blood", "is blue"],
+      "kicker": "Color",
+      "say": "And the octopus blood is blue. That's because it contains copper, not iron like our blood."
+    }
+  ]
+}

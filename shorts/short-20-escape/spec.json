@@ -1,0 +1,39 @@
+{
+  "title": "Escape Velocity",
+  "facts": ["Escape velocity is the minimum speed needed to break free from a celestial body's gravitational pull.", "Earth's escape velocity is 11.2 kilometers per second.", "The Moon's escape velocity is 2.4 kilometers per second.", "Venus has an escape velocity of 10.3 kilometers per second."],
+  "scenes": [
+    {
+      "type": "hook",
+      "title": ["Escape Velocity", "The Speed to Break Free"],
+      "source": "Escape velocity is the minimum speed needed to break free from a celestial body's gravitational pull.",
+      "say": "To escape a planet or moon, you need to reach a certain speed."
+    },
+    {
+      "type": "number",
+      "kicker": "Earth",
+      "value": 11.2,
+      "label": "kilometers per second",
+      "source": "Earth's escape velocity is 11.2 kilometers per second.",
+      "say": "Earth's escape velocity is eleven point two kilometers per second."
+    },
+    {
+      "type": "compare",
+      "bars": [
+        {"label": "Earth", "value": 11.2},
+        {"label": "Moon", "value": 2.4},
+        {"label": "Venus", "value": 10.3}
+      ],
+      "unit": "kilometers per second",
+      "stamp": "ESCAPE VELOCITY",
+      "source": "Earth's escape velocity is 11.2 kilometers per second",
+      "say": "Earth needs more speed than the Moon, but less than Venus."
+    },
+    {
+      "type": "statement",
+      "text": ["Escape velocity", "depends on", "gravity"],
+      "kicker": "Why?",
+      "source": "Escape velocity is the minimum speed needed to break free from a celestial body's gravitational pull.",
+      "say": "Escape velocity depends on how strong the gravity is."
+    }
+  ]
+}

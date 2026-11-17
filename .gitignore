@@ -25,3 +25,6 @@ ai-shorts/*/bakeoff/*.mp4
 
 # local editor config
 .vscode/
+
+# offline TTS/ASR models (large, re-downloadable; see models/README.md)
+models/

@@ -16,20 +16,36 @@ Usage:
   python tools/gen_voice.py --beats ... --mux remotion/out/Short1Chess.mp4   # + voiced preview
   python tools/gen_voice.py --beats ... --dry-run                            # plan only
 
-Needs ELEVENLABS_API_KEY in .env. ffmpeg/ffprobe on PATH.
-Default voice: ElevenLabs premade "Liam".
+ENGINES
+  --engine edge (default)        free, no key: Microsoft Edge neural voices via the edge-tts
+                                 package (pip install edge-tts). Exact word times from the
+                                 WordBoundary events. Unofficial endpoint: may break if Microsoft
+                                 changes it (upgrade edge-tts if so).
+  --engine elevenlabs            needs ELEVENLABS_API_KEY in .env; exact word times from ElevenLabs.
+  --engine piper                 OFFLINE: Piper TTS (local ONNX voice in models/piper/) + faster-whisper
+                                 (local model in models/whisper/) for word times. No internet needed
+                                 once the models are downloaded (see models/README.md).
+ffmpeg/ffprobe on PATH.
+Default voice: en-US-GuyNeural (edge) or ElevenLabs premade "Liam" (elevenlabs).
 """
 import argparse
+import asyncio
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
+import wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_VOICE = "TX3LPaxmHKxFdv7VOQHJ"  # ElevenLabs premade "Liam"
+DEFAULT_EDGE_VOICE = "en-US-GuyNeural"
+DEFAULT_PIPER_VOICE = "en_US-ryan-medium"  # models/piper/<name>.onnx (+ .onnx.json)
+WHISPER_SIZE = "base"                      # models/whisper/ (faster-whisper)
 DEFAULT_MODEL = "eleven_multilingual_v2"
 MAX_ATEMPO = 1.3  # never speed a line up more than 30%
 
@@ -45,6 +61,14 @@ def load_env():
             k, v = line.split("=", 1)
             env[k.strip()] = v.strip().strip('"').strip("'")
     return {**env, **os.environ}
+
+
+def _rel(path, base=ROOT):
+    """Display path relative to base (default: repo root), or absolute if on another drive."""
+    try:
+        return os.path.relpath(path, base)
+    except ValueError:
+        return path
 
 
 def run(cmd):
@@ -116,6 +140,113 @@ def tts_line(key, voice, model, text, prev_text, next_text, out_path):
         json.dump(words, f, ensure_ascii=False)
 
 
+def edge_tts_line(text, voice, out_path):
+    """Free engine: Microsoft Edge neural TTS via edge-tts. Writes the mp3 AND
+    <out_path>.words.json with per-word start/end seconds (from WordBoundary events),
+    the same shape tts_line() writes, so the rest of the pipeline is unchanged."""
+    import edge_tts
+
+    async def run_tts():
+        audio, words = bytearray(), []
+        comm = edge_tts.Communicate(text, voice, boundary="WordBoundary")
+        async for ev in comm.stream():
+            if ev["type"] == "audio":
+                audio += ev["data"]
+            elif ev["type"] == "WordBoundary":
+                s = ev["offset"] / 1e7  # 100-ns ticks -> seconds
+                e = (ev["offset"] + ev["duration"]) / 1e7
+                words.append({"w": ev["text"], "start": round(s, 3), "end": round(e, 3)})
+        return bytes(audio), words
+
+    audio, words = asyncio.run(run_tts())
+    if not audio:
+        sys.exit(f"edge-tts returned no audio for: {text!r} (voice {voice})")
+    with open(out_path, "wb") as f:
+        f.write(audio)
+    with open(out_path + ".words.json", "w", encoding="utf-8") as f:
+        json.dump(words, f, ensure_ascii=False)
+
+
+_PIPER_CACHE, _WHISPER_CACHE = {}, {}
+
+
+def piper_model_path(voice):
+    return os.path.join(ROOT, "models", "piper", f"{voice}.onnx")
+
+
+def require_offline_models(voice):
+    """Fail early and clearly if the offline models were never downloaded."""
+    vp = piper_model_path(voice)
+    wdir = os.path.join(ROOT, "models", "whisper")
+    missing = []
+    if not os.path.exists(vp) or not os.path.exists(vp + ".json"):
+        missing.append(f"Piper voice {voice} (expected {vp} and .onnx.json)")
+    if not os.path.isdir(wdir):
+        missing.append(f"Whisper model in {wdir}")
+    if missing:
+        sys.exit("OFFLINE ENGINE: missing models, nothing downloaded or run:\n  - "
+                 + "\n  - ".join(missing) + "\nSee models/README.md (one-time download, needs internet).")
+
+
+def align_words_to_script(text, heard):
+    """Use the SCRIPT's spelling with Whisper's TIMING. Whisper mishears words (e.g. 'Pawn' ->
+    'Haunt'), so its text is discarded. If word counts match, pair them one-to-one; otherwise
+    spread the script words across Whisper's speech span in proportion to their length."""
+    script = [t for t in text.split() if t]
+    if not script or not heard:
+        return []
+    if len(heard) == len(script):
+        return [{"w": s, "start": round(a, 3), "end": round(b, 3)}
+                for s, (a, b) in zip(script, heard)]
+    t0, t1 = heard[0][0], heard[-1][1]
+    total = sum(len(s) for s in script)
+    out, cursor = [], t0
+    for s in script:
+        dur = (t1 - t0) * len(s) / total
+        out.append({"w": s, "start": round(cursor, 3), "end": round(cursor + dur, 3)})
+        cursor += dur
+    return out
+
+
+def piper_line(text, voice, out_path):
+    """Offline engine: Piper speech -> wav -> mp3, plus word times from faster-whisper run
+    LOCALLY on that audio. Writes <out_path> and <out_path>.words.json (same shape as the
+    other engines), so the rest of the pipeline is unchanged. No network access."""
+    from piper import PiperVoice
+    from faster_whisper import WhisperModel
+
+    if voice not in _PIPER_CACHE:
+        _PIPER_CACHE[voice] = PiperVoice.load(piper_model_path(voice), use_cuda=False)
+    if "m" not in _WHISPER_CACHE:
+        _WHISPER_CACHE["m"] = WhisperModel(
+            WHISPER_SIZE, device="cpu", compute_type="int8",
+            download_root=os.path.join(ROOT, "models", "whisper"), local_files_only=True)
+
+    with tempfile.TemporaryDirectory() as td:
+        wav = os.path.join(td, "speech.wav")
+        with wave.open(wav, "wb") as wf:
+            _PIPER_CACHE[voice].synthesize_wav(text, wf)
+        run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-codec:a", "libmp3lame", "-q:a", "2", out_path])
+
+        segments, _info = _WHISPER_CACHE["m"].transcribe(wav, language="en", word_timestamps=True)
+        heard = []  # (start, end) of every word Whisper found; its spelling is not trusted
+        for seg in segments:
+            for w in seg.words or []:
+                if w.word.strip():
+                    heard.append((w.start, w.end))
+    words = align_words_to_script(text, heard)
+
+    if not words:
+        print(f"    (whisper found no words for: {text!r}; captions will use estimated timing)")
+    with open(out_path + ".words.json", "w", encoding="utf-8") as f:
+        json.dump(words, f, ensure_ascii=False)
+
+
+def strip_audio_tags(text):
+    """ElevenLabs v3 audio tags ([excited], [pause]) are not understood by edge-tts; drop them."""
+    return re.sub(r"\s{2,}", " ", re.sub(r"\[[^\]]*\]", "", text)).strip()
+
+
 def chars_to_words(chars, starts, ends):
     """Collapse character alignment into [{w, start, end}] (whitespace-delimited)."""
     words, cur, w_start, w_end = [], "", None, None
@@ -137,7 +268,7 @@ def chars_to_words(chars, starts, ends):
 def emit_ts(vo, path):
     """Write the generated VO (with exact word times) as a TS module the shot imports."""
     lines = ["// AUTO-GENERATED by tools/gen_voice.py — do not edit.",
-             "// Word times are the REAL ElevenLabs alignment; captions sync exactly.",
+             "// Word times are the REAL engine alignment (ElevenLabs or edge-tts); captions sync exactly.",
              "import type { VoLine } from '../../lib/shorts';", "",
              "export const VO: VoLine[] = ["]
     for line in vo:
@@ -154,13 +285,21 @@ def emit_ts(vo, path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--beats", required=True, help="path to the short's beats.json")
-    ap.add_argument("--voice", default=DEFAULT_VOICE)
+    ap.add_argument("--engine", choices=["edge", "piper", "elevenlabs"], default="edge",
+                    help="TTS engine: edge (free, online; default), piper (offline, local models), "
+                         "elevenlabs (paid, online, key needed)")
+    ap.add_argument("--voice", default=None,
+                    help="voice id (elevenlabs) or ShortName (edge, e.g. en-US-GuyNeural)")
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--mux", help="optional rendered mp4 to mux the voice onto (-voiced.mp4)")
     ap.add_argument("--emit-ts", help="write the VO (with exact word times) as a TS module, e.g. remotion/src/shots/short-2/vo.gen.ts")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    if args.voice is None:
+        args.voice = {"edge": DEFAULT_EDGE_VOICE, "piper": DEFAULT_PIPER_VOICE}.get(args.engine, DEFAULT_VOICE)
+    if args.engine == "piper":
+        require_offline_models(args.voice)
 
     beats_path = os.path.abspath(args.beats)
     beats = json.load(open(beats_path, encoding="utf-8"))
@@ -169,9 +308,11 @@ def main():
     vdir = os.path.join(os.path.dirname(beats_path), "voice")
     os.makedirs(vdir, exist_ok=True)
 
-    key = load_env().get("ELEVENLABS_API_KEY")
-    if not key and not args.dry_run:
-        sys.exit("ELEVENLABS_API_KEY not found in .env")
+    key = None
+    if args.engine == "elevenlabs":
+        key = load_env().get("ELEVENLABS_API_KEY")
+        if not key and not args.dry_run:
+            sys.exit("ELEVENLABS_API_KEY not found in .env (or use --engine edge for the free voice)")
 
     fitted = []  # (path, start_sec, fitted_dur)
     print(f"{'line':4s} {'start':>6s} {'window':>6s} {'clip':>6s} {'tempo':>5s}  text")
@@ -180,7 +321,9 @@ def main():
         next_start = float(vo[i + 1]["start"]) if i + 1 < len(vo) else total - 0.3
         window = next_start - start - 0.05
         tts_text = line.get("tts", line["text"])  # optional tagged/phonetic variant for TTS
-        h = hashlib.sha1(f"{args.voice}|{args.model}|{tts_text}".encode()).hexdigest()[:8]
+        if args.engine in ("edge", "piper"):
+            tts_text = strip_audio_tags(tts_text)
+        h = hashlib.sha1(f"{args.engine}|{args.voice}|{args.model}|{tts_text}".encode()).hexdigest()[:8]
         raw = os.path.join(vdir, f"line-{i:02d}-{h}.mp3")
         fit = os.path.join(vdir, f"line-{i:02d}-{h}-fit.wav")
 
@@ -191,7 +334,12 @@ def main():
         if args.force or not os.path.exists(raw) or not os.path.exists(raw + ".words.json"):
             prev_text = vo[i - 1].get("tts", vo[i - 1]["text"]) if i > 0 else None
             next_text = vo[i + 1].get("tts", vo[i + 1]["text"]) if i + 1 < len(vo) else None
-            tts_line(key, args.voice, args.model, tts_text, prev_text, next_text, raw)
+            if args.engine == "edge":
+                edge_tts_line(tts_text, args.voice, raw)
+            elif args.engine == "piper":
+                piper_line(tts_text, args.voice, raw)
+            else:
+                tts_line(key, args.voice, args.model, tts_text, prev_text, next_text, raw)
 
         dur = probe_duration(raw)
         tempo = 1.0
@@ -226,22 +374,22 @@ def main():
          f"loudnorm=I=-16:TP=-1.5:LRA=11[out]"
     run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", fc,
          "-map", "[out]", "-ar", "44100", "-ac", "2", voice_wav])
-    print(f"voice track -> {os.path.relpath(voice_wav, ROOT)}")
+    print(f"voice track -> {_rel(voice_wav, ROOT)}")
 
-    beats["voiceStatus"] = f"elevenlabs:{args.voice}"
+    beats["voiceStatus"] = f"{args.engine}:{args.voice}"
     json.dump(beats, open(beats_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
-    print(f"actual line timings + word maps written back -> {os.path.relpath(beats_path, ROOT)}")
+    print(f"actual line timings + word maps written back -> {_rel(beats_path, ROOT)}")
 
     if args.emit_ts:
         emit_ts(vo, rp := os.path.abspath(args.emit_ts))
-        print(f"VO TS module -> {os.path.relpath(rp, ROOT)}")
+        print(f"VO TS module -> {_rel(rp, ROOT)}")
 
     if args.mux:
         out = os.path.splitext(args.mux)[0] + "-voiced.mp4"
         run(["ffmpeg", "-y", "-v", "error", "-i", args.mux, "-i", voice_wav,
              "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
              "-t", str(total), out])
-        print(f"voiced preview -> {os.path.relpath(out, ROOT)}")
+        print(f"voiced preview -> {_rel(out, ROOT)}")
 
 
 if __name__ == "__main__":

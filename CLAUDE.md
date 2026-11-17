@@ -1,5 +1,9 @@
 # CLAUDE.md — claude-faceless-shorts-creator
 
+> **Local model (Ollama) or no internet? Read `OLLAMA.md` first and follow it instead of the
+> skills below.** It is the offline-only recipe: `python tools/new_short.py <topic>`, write one spec.json, then
+> `python tools/offline_make.py shorts/<short>`.
+
 A **faceless-shorts factory** driven by Claude Code. Three production tracks, one repo — the
 right skill is picked automatically from the request:
 

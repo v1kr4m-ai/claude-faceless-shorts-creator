@@ -1,0 +1,251 @@
+{
+  "id": "short-0-template",
+  "title": "A Day on Venus",
+  "composition": "Short0Template",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 18
+  },
+  "voiceStatus": "piper:en_US-ryan-medium",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "A day on Venus is longer than its year.",
+      "start": 0.4,
+      "end": 2.75,
+      "words": [
+        {
+          "w": "A",
+          "start": 0.4,
+          "end": 0.5
+        },
+        {
+          "w": "day",
+          "start": 0.5,
+          "end": 0.76
+        },
+        {
+          "w": "on",
+          "start": 0.76,
+          "end": 1.08
+        },
+        {
+          "w": "Venus",
+          "start": 1.08,
+          "end": 1.38
+        },
+        {
+          "w": "is",
+          "start": 1.38,
+          "end": 1.68
+        },
+        {
+          "w": "longer",
+          "start": 1.68,
+          "end": 1.98
+        },
+        {
+          "w": "than",
+          "start": 1.98,
+          "end": 2.22
+        },
+        {
+          "w": "its",
+          "start": 2.22,
+          "end": 2.44
+        },
+        {
+          "w": "year.",
+          "start": 2.44,
+          "end": 2.6
+        }
+      ]
+    },
+    {
+      "beat": "spin",
+      "text": "Venus spins so slowly that one turn takes two hundred forty-three Earth days.",
+      "start": 3.9,
+      "end": 8.16,
+      "words": [
+        {
+          "w": "Venus",
+          "start": 3.9,
+          "end": 4.214
+        },
+        {
+          "w": "spins",
+          "start": 4.214,
+          "end": 4.528
+        },
+        {
+          "w": "so",
+          "start": 4.528,
+          "end": 4.653
+        },
+        {
+          "w": "slowly",
+          "start": 4.653,
+          "end": 5.03
+        },
+        {
+          "w": "that",
+          "start": 5.03,
+          "end": 5.281
+        },
+        {
+          "w": "one",
+          "start": 5.281,
+          "end": 5.469
+        },
+        {
+          "w": "turn",
+          "start": 5.469,
+          "end": 5.72
+        },
+        {
+          "w": "takes",
+          "start": 5.72,
+          "end": 6.034
+        },
+        {
+          "w": "two",
+          "start": 6.034,
+          "end": 6.222
+        },
+        {
+          "w": "hundred",
+          "start": 6.222,
+          "end": 6.662
+        },
+        {
+          "w": "forty-three",
+          "start": 6.662,
+          "end": 7.352
+        },
+        {
+          "w": "Earth",
+          "start": 7.352,
+          "end": 7.666
+        },
+        {
+          "w": "days.",
+          "start": 7.666,
+          "end": 7.98
+        }
+      ]
+    },
+    {
+      "beat": "orbit",
+      "text": "But one trip around the Sun takes only two hundred twenty-five.",
+      "start": 8.7,
+      "end": 11.64,
+      "words": [
+        {
+          "w": "But",
+          "start": 8.7,
+          "end": 8.855
+        },
+        {
+          "w": "one",
+          "start": 8.855,
+          "end": 9.01
+        },
+        {
+          "w": "trip",
+          "start": 9.01,
+          "end": 9.217
+        },
+        {
+          "w": "around",
+          "start": 9.217,
+          "end": 9.527
+        },
+        {
+          "w": "the",
+          "start": 9.527,
+          "end": 9.682
+        },
+        {
+          "w": "Sun",
+          "start": 9.682,
+          "end": 9.837
+        },
+        {
+          "w": "takes",
+          "start": 9.837,
+          "end": 10.096
+        },
+        {
+          "w": "only",
+          "start": 10.096,
+          "end": 10.303
+        },
+        {
+          "w": "two",
+          "start": 10.303,
+          "end": 10.458
+        },
+        {
+          "w": "hundred",
+          "start": 10.458,
+          "end": 10.82
+        },
+        {
+          "w": "twenty-five.",
+          "start": 10.82,
+          "end": 11.44
+        }
+      ]
+    },
+    {
+      "beat": "payoff",
+      "text": "So on Venus, your birthday comes before tomorrow.",
+      "start": 13.1,
+      "end": 15.65,
+      "words": [
+        {
+          "w": "So",
+          "start": 13.1,
+          "end": 13.26
+        },
+        {
+          "w": "on",
+          "start": 13.26,
+          "end": 13.48
+        },
+        {
+          "w": "Venus,",
+          "start": 13.48,
+          "end": 13.8
+        },
+        {
+          "w": "your",
+          "start": 14.14,
+          "end": 14.22
+        },
+        {
+          "w": "birthday",
+          "start": 14.22,
+          "end": 14.54
+        },
+        {
+          "w": "comes",
+          "start": 14.54,
+          "end": 14.8
+        },
+        {
+          "w": "before",
+          "start": 14.8,
+          "end": 15.14
+        },
+        {
+          "w": "tomorrow.",
+          "start": 15.14,
+          "end": 15.36
+        }
+      ]
+    }
+  ]
+}

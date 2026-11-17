@@ -1,0 +1,21 @@
+{
+  "title": "A Day on Venus",
+  "facts": [
+    "Venus takes 243 Earth days to spin once.",
+    "Venus takes 225 Earth days to orbit the Sun."
+  ],
+  "scenes": [
+    {"type": "hook", "title": ["A day on Venus", "> its year"], "color": "#e8a958",
+     "source": "Venus takes 243 Earth days to spin once",
+     "say": "A day on Venus is longer than its year."},
+    {"type": "number", "kicker": "1 spin", "value": 243, "label": "Earth days", "color": "#e8a958",
+     "source": "Venus takes 243 Earth days to spin once",
+     "say": "Venus spins so slowly that one turn takes two hundred forty-three Earth days."},
+    {"type": "number", "kicker": "1 orbit", "value": 225, "label": "Earth days", "color": "#4db8a8",
+     "source": "Venus takes 225 Earth days to orbit the Sun",
+     "say": "But one trip around the Sun takes only two hundred twenty-five."},
+    {"type": "compare", "bars": [{"label": "1 DAY", "value": 243}, {"label": "1 YEAR", "value": 225}], "unit": "days", "stamp": "DAY > YEAR",
+     "source": "243 Earth days to spin once",
+     "say": "So on Venus, your birthday comes before tomorrow."}
+  ]
+}
