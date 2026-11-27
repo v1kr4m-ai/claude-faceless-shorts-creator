@@ -791,6 +791,28 @@
       ]
     },
     {
+      "id": "thunder-rumble",
+      "file": "clips/thunder-rumble.mp3",
+      "category": "emphasis",
+      "tags": [
+        "thunder",
+        "rumble",
+        "storm",
+        "lightning",
+        "weather",
+        "boom",
+        "nature"
+      ],
+      "duration_s": 3.48,
+      "peak_dbfs": -5.3,
+      "loudness_lufs": -20.0,
+      "source": "elevenlabs:sound-generation",
+      "model": "eleven_text_to_sound_v2",
+      "license": "ElevenLabs generated (text-to-sfx); owner: the generating account, commercial use per the account's ElevenLabs plan",
+      "prompt": "A single distant thunder clap followed by a deep rolling rumble that fades out. Natural storm sound, low and wide, no rain, no music.",
+      "used_in": []
+    },
+    {
       "id": "piano-c-maj",
       "file": "clips/piano-c-maj.mp3",
       "desc": "C major triad (I) — warm electric-piano voicing",

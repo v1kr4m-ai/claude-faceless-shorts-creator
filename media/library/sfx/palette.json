@@ -424,6 +424,21 @@
         "physics"
       ],
       "prompt": "A deep muffled launch thump, like a distant mortar or a rocket igniting far away: a soft round low-frequency push with a short body and a gentle tail. Warm and restrained, no sharp crack, no explosion debris, no reverb tail of a war film. Dry, clean, close to a felt mallet on a large drum."
+    },
+    {
+      "id": "thunder-rumble",
+      "category": "emphasis",
+      "duration_s": 3.5,
+      "tags": [
+        "thunder",
+        "rumble",
+        "storm",
+        "lightning",
+        "weather",
+        "boom",
+        "nature"
+      ],
+      "prompt": "A single distant thunder clap followed by a deep rolling rumble that fades out. Natural storm sound, low and wide, no rain, no music."
     }
   ]
 }

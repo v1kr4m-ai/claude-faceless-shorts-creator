@@ -136,6 +136,14 @@
   "transparent": false
  },
  {
+  "id": "Short21Lightning",
+  "durationInSeconds": 30.633,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transparent": false
+ },
+ {
   "id": "Short2Math",
   "durationInSeconds": 42,
   "fps": 30,

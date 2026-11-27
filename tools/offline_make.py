@@ -54,6 +54,7 @@ def main():
     ap.add_argument("--frames", help="comma list of QA frames (default: 0, every beat start, last)")
     ap.add_argument("--qa-only", action="store_true", help="stop after QA frames")
     ap.add_argument("--skip-voice", action="store_true", help="reuse the existing voice track")
+    ap.add_argument("--engine", default="piper", choices=["piper", "edge", "elevenlabs"], help="voice engine (elevenlabs needs ELEVENLABS_API_KEY)")
     a = ap.parse_args()
 
     short = os.path.abspath(a.short)
@@ -73,7 +74,7 @@ def main():
     if spec_mode and a.skip_voice:
         print("note: --skip-voice ignored for spec.json shorts (voice lines are cached, so re-running is cheap)")
     if spec_mode or not a.skip_voice:
-        run([sys.executable, "tools/gen_voice.py", "--engine", "piper", "--beats", beats_path,
+        run([sys.executable, "tools/gen_voice.py", "--engine", a.engine, "--beats", beats_path,
              "--emit-ts", os.path.join(os.path.dirname(shot), "vo.gen.ts")])
 
     if spec_mode:  # real voice timings are known now: retime the scenes
