@@ -82,7 +82,21 @@ Otherwise show the error to the user and stop. Do not try to fix code.
 | `ring` | `percent`* 0-100, `label`*, `kicker`, `stamp` | filling circle |
 | `statement` | `text`* list of 1-3 short lines, `kicker` | big bold words |
 
-Any scene can have `"color": "#4db8a8"` (hex). `kicker` = small label at the top.
+Any scene can have `"color": "#4db8a8"` (hex). Any scene can have `"art": "<name>"` (an animated drawing from remotion/src/art/<name>.tsx; only names that exist) and `"art_pos"`: top, center or bottom. `kicker` = small label at the top.
+Top level `"host": "<name>"` keeps one drawing (a character such as an animal) on screen for the whole video, under the
+scene graphics; it acts out the narration.
+
+### Visuals synced to the narration (`cues`)
+
+Any scene can have `"cues"`: visuals that fire on the exact frame a word of its `say` is spoken.
+`{"word": "<a word from this scene's say>", "do": "<kind>", ...}` kinds:
+`zoom` + `target` (camera pushes into that part of the drawing), `pulse` + `target` (rings ripple from it),
+`count` + `target` (numbered badges pop onto each of its points), `flow` + `color` (a colour flows through the drawing),
+`pop` + `text`, optional `sub`, `icon` (emoji) and `style` tag/icon/element (a card pops up beside the drawing),
+`shake` (impact), `flash` (a reveal). `target` = a part the drawing names (heart, brain, arm, ...).
+Many cues are added automatically (a named part -> zoom/pulse/count, a colour word -> flow, a metal -> element
+tile, a common thing -> picture), so only add the ones that make a moment better: a name tag for a hard word,
+a picture for a thing, a flash on the payoff word. Cue text must only repeat what the facts say.
 `stamp` = a big word that pops near the bottom ("" or leave out for none).
 
 ### Picking scene types

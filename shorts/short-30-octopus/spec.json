@@ -1,0 +1,111 @@
+{
+  "title": "Three Hearts, Nine Brains",
+  "facts": [
+    "An octopus has three hearts.",
+    "Two hearts pump blood to the gills and one pumps it to the rest of the body.",
+    "Octopus blood is blue because it uses copper-based hemocyanin.",
+    "An octopus has nine brains: one central brain and one in each of its eight arms."
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "title": [
+        "Three hearts.",
+        "Nine brains."
+      ],
+      "source": "An octopus has three hearts",
+      "say": "An octopus has three hearts, and that is not even the strangest part.",
+      "cues": [
+        {
+          "word": "strangest",
+          "do": "pulse",
+          "target": "eye"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "kicker": "Heart jobs",
+      "bars": [
+        {
+          "label": "GILLS",
+          "value": 2
+        },
+        {
+          "label": "BODY",
+          "value": 1
+        }
+      ],
+      "unit": "hearts",
+      "source": "Two hearts pump blood to the gills",
+      "say": "Two hearts pump blood to the gills, and one pumps it to the rest of the body."
+    },
+    {
+      "type": "flow",
+      "kicker": "Blue blood",
+      "items": [
+        "Copper-based",
+        "Hemocyanin",
+        "Blue blood"
+      ],
+      "color": "#3a7bd5",
+      "source": "blue because it uses copper-based hemocyanin",
+      "say": "Its blood is blue, because it uses copper-based hemocyanin.",
+      "cues": [
+        {
+          "word": "hemocyanin",
+          "do": "pop",
+          "style": "tag",
+          "text": "Hemocyanin",
+          "sub": "copper-based",
+          "icon": "🧪"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "kicker": "Brain count",
+      "value": 9,
+      "label": "brains",
+      "source": "An octopus has nine brains",
+      "say": "And an octopus has nine brains."
+    },
+    {
+      "type": "points",
+      "kicker": "Where they are",
+      "items": [
+        "1 central brain",
+        "1 in each arm",
+        "8 arms"
+      ],
+      "source": "one central brain and one in each of its eight arms",
+      "say": "One central brain, plus one in each of its eight arms.",
+      "cues": [
+        {
+          "word": "central",
+          "do": "zoom",
+          "target": "brain"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "kicker": "Payoff",
+      "text": [
+        "Every arm",
+        "has its own",
+        "brain"
+      ],
+      "stamp": "",
+      "source": "one in each of its eight arms",
+      "say": "So every single arm of an octopus carries its own brain.",
+      "cues": [
+        {
+          "word": "own",
+          "do": "flash"
+        }
+      ]
+    }
+  ],
+  "host": "octopus"
+}

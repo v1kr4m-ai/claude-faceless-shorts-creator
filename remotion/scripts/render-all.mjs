@@ -49,6 +49,7 @@ for (const shot of manifest) {
       pixelFormat: transparent ? 'yuva444p10le' : 'yuv420p',
       imageFormat: transparent ? 'png' : 'jpeg',
       crf: transparent ? undefined : 18,
+      timeoutInMilliseconds: 120000,  // fonts load slowly in late browser tabs on a busy PC (default 30 s trips)
       onProgress: ({ progress }) => process.stdout.write(`\r  ${shot.id}: ${Math.round(progress * 100)}%   `),
     });
     process.stdout.write('\n');
