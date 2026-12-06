@@ -97,6 +97,21 @@ def stem(w):
     return w[:-2] if w.endswith("es") and len(w) > 5 else (w[:-1] if w.endswith("s") and len(w) > 4 else w)
 
 
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def number_words(n):
+    """English words of a whole number, so a fact's "60,000" grounds a spoken "sixty thousand"."""
+    if n < 20:
+        return [_ONES[n]]
+    if n < 100:
+        return [_TENS[n // 10]] + (number_words(n % 10) if n % 10 else [])
+    for size, name in ((10**9, "billion"), (10**6, "million"), (1000, "thousand"), (100, "hundred")):
+        if n >= size:
+            return number_words(n // size) + [name] + (number_words(n % size) if n % size else [])
+
+
 def check_grounding(spec, scenes):
     """Scenes may only say what the user's facts support. Catches invented facts."""
     facts = spec.get("facts")
@@ -105,6 +120,8 @@ def check_grounding(spec, scenes):
              "If the user gave only a topic, ask them for the facts. Do not invent facts.")
     fact_text = " ".join(words(" ".join(facts)))
     fact_words = {stem(w) for w in words(" ".join(facts))}
+    for num in re.findall(r"\d[\d,]*", " ".join(facts)):
+        fact_words |= set(number_words(int(num.replace(",", "")[:13])))
     for i, s in enumerate(scenes, 1):
         src = s.get("source")
         if not isinstance(src, str) or len(words(src)) < 3:
