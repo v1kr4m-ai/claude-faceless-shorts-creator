@@ -1,0 +1,500 @@
+{
+  "id": "vox-2-kochi",
+  "title": "The flood that made Kochi",
+  "composition": "Vox2Kochi",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 40
+  },
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "One flood may have killed a city, and built another.",
+      "start": 0.4,
+      "end": 4.73,
+      "words": [
+        {
+          "w": "One",
+          "start": 0.494,
+          "end": 0.754
+        },
+        {
+          "w": "flood",
+          "start": 0.754,
+          "end": 1.143
+        },
+        {
+          "w": "may",
+          "start": 1.143,
+          "end": 1.403
+        },
+        {
+          "w": "have",
+          "start": 1.403,
+          "end": 1.698
+        },
+        {
+          "w": "killed",
+          "start": 1.709,
+          "end": 2.028
+        },
+        {
+          "w": "a",
+          "start": 2.099,
+          "end": 2.181
+        },
+        {
+          "w": "city",
+          "start": 2.181,
+          "end": 2.618
+        },
+        {
+          "w": "and",
+          "start": 2.878,
+          "end": 3.078
+        },
+        {
+          "w": "built",
+          "start": 3.078,
+          "end": 3.374
+        },
+        {
+          "w": "another",
+          "start": 3.432,
+          "end": 3.893
+        }
+      ]
+    },
+    {
+      "beat": "pepper",
+      "text": "For centuries, ships came to Muziris, on India's Malabar coast, for black pepper.",
+      "start": 4.8,
+      "end": 10.73,
+      "words": [
+        {
+          "w": "For",
+          "start": 4.888,
+          "end": 5.117
+        },
+        {
+          "w": "centuries",
+          "start": 5.117,
+          "end": 5.73
+        },
+        {
+          "w": "ships",
+          "start": 5.949,
+          "end": 6.267
+        },
+        {
+          "w": "came",
+          "start": 6.267,
+          "end": 6.563
+        },
+        {
+          "w": "to",
+          "start": 6.563,
+          "end": 6.64
+        },
+        {
+          "w": "Muziris",
+          "start": 6.662,
+          "end": 7.133
+        },
+        {
+          "w": "on",
+          "start": 7.307,
+          "end": 7.482
+        },
+        {
+          "w": "India's",
+          "start": 7.559,
+          "end": 7.987
+        },
+        {
+          "w": "Malabar",
+          "start": 7.987,
+          "end": 8.425
+        },
+        {
+          "w": "coast",
+          "start": 8.425,
+          "end": 8.796
+        },
+        {
+          "w": "for",
+          "start": 8.994,
+          "end": 9.224
+        },
+        {
+          "w": "black",
+          "start": 9.224,
+          "end": 9.531
+        },
+        {
+          "w": "pepper",
+          "start": 9.531,
+          "end": 9.935
+        }
+      ]
+    },
+    {
+      "beat": "flood",
+      "text": "Then, in thirteen forty-one, the Periyar river is said to have burst its banks.",
+      "start": 10.8,
+      "end": 16.73,
+      "words": [
+        {
+          "w": "Then",
+          "start": 10.888,
+          "end": 11.23
+        },
+        {
+          "w": "in",
+          "start": 11.429,
+          "end": 11.561
+        },
+        {
+          "w": "thirteen",
+          "start": 11.605,
+          "end": 12.09
+        },
+        {
+          "w": "forty-one",
+          "start": 12.09,
+          "end": 12.675
+        },
+        {
+          "w": "the",
+          "start": 12.984,
+          "end": 13.082
+        },
+        {
+          "w": "Periyar",
+          "start": 13.082,
+          "end": 13.535
+        },
+        {
+          "w": "river",
+          "start": 13.535,
+          "end": 13.899
+        },
+        {
+          "w": "is",
+          "start": 13.998,
+          "end": 14.207
+        },
+        {
+          "w": "said",
+          "start": 14.23,
+          "end": 14.517
+        },
+        {
+          "w": "to",
+          "start": 14.582,
+          "end": 14.704
+        },
+        {
+          "w": "have",
+          "start": 14.715,
+          "end": 14.979
+        },
+        {
+          "w": "burst",
+          "start": 14.979,
+          "end": 15.289
+        },
+        {
+          "w": "its",
+          "start": 15.344,
+          "end": 15.542
+        },
+        {
+          "w": "banks",
+          "start": 15.542,
+          "end": 15.983
+        }
+      ]
+    },
+    {
+      "beat": "silt",
+      "text": "Silt choked the old harbour. Further south, the water opened a new one.",
+      "start": 16.8,
+      "end": 22.33,
+      "words": [
+        {
+          "w": "Silt",
+          "start": 16.881,
+          "end": 17.187
+        },
+        {
+          "w": "choked",
+          "start": 17.237,
+          "end": 17.543
+        },
+        {
+          "w": "the",
+          "start": 17.604,
+          "end": 17.747
+        },
+        {
+          "w": "old",
+          "start": 17.818,
+          "end": 18.052
+        },
+        {
+          "w": "harbour",
+          "start": 18.052,
+          "end": 18.469
+        },
+        {
+          "w": "Further",
+          "start": 19.192,
+          "end": 19.548
+        },
+        {
+          "w": "south",
+          "start": 19.548,
+          "end": 19.894
+        },
+        {
+          "w": "the",
+          "start": 20.129,
+          "end": 20.22
+        },
+        {
+          "w": "water",
+          "start": 20.22,
+          "end": 20.555
+        },
+        {
+          "w": "opened",
+          "start": 20.627,
+          "end": 20.962
+        },
+        {
+          "w": "a",
+          "start": 21.034,
+          "end": 21.116
+        },
+        {
+          "w": "new",
+          "start": 21.116,
+          "end": 21.329
+        },
+        {
+          "w": "one",
+          "start": 21.329,
+          "end": 21.624
+        }
+      ]
+    },
+    {
+      "beat": "kochi",
+      "text": "Traders moved there, and that harbour became the port of Kochi.",
+      "start": 22.4,
+      "end": 27.33,
+      "words": [
+        {
+          "w": "Traders",
+          "start": 22.494,
+          "end": 22.975
+        },
+        {
+          "w": "moved",
+          "start": 22.975,
+          "end": 23.314
+        },
+        {
+          "w": "there",
+          "start": 23.373,
+          "end": 23.771
+        },
+        {
+          "w": "and",
+          "start": 24.076,
+          "end": 24.228
+        },
+        {
+          "w": "that",
+          "start": 24.228,
+          "end": 24.533
+        },
+        {
+          "w": "harbour",
+          "start": 24.533,
+          "end": 24.99
+        },
+        {
+          "w": "became",
+          "start": 24.99,
+          "end": 25.423
+        },
+        {
+          "w": "the",
+          "start": 25.423,
+          "end": 25.528
+        },
+        {
+          "w": "port",
+          "start": 25.528,
+          "end": 25.869
+        },
+        {
+          "w": "of",
+          "start": 25.916,
+          "end": 26.092
+        },
+        {
+          "w": "Kochi",
+          "start": 26.103,
+          "end": 26.514
+        }
+      ]
+    },
+    {
+      "beat": "doubt",
+      "text": "No eyewitness account survives, and some archaeologists still doubt the flood.",
+      "start": 27.4,
+      "end": 32.93,
+      "words": [
+        {
+          "w": "No",
+          "start": 27.491,
+          "end": 27.64
+        },
+        {
+          "w": "eyewitness",
+          "start": 27.709,
+          "end": 28.291
+        },
+        {
+          "w": "account",
+          "start": 28.349,
+          "end": 28.725
+        },
+        {
+          "w": "survives",
+          "start": 28.725,
+          "end": 29.33
+        },
+        {
+          "w": "and",
+          "start": 29.606,
+          "end": 29.776
+        },
+        {
+          "w": "some",
+          "start": 29.776,
+          "end": 30.074
+        },
+        {
+          "w": "archaeologists",
+          "start": 30.13,
+          "end": 31.01
+        },
+        {
+          "w": "still",
+          "start": 31.068,
+          "end": 31.365
+        },
+        {
+          "w": "doubt",
+          "start": 31.365,
+          "end": 31.627
+        },
+        {
+          "w": "the",
+          "start": 31.627,
+          "end": 31.754
+        },
+        {
+          "w": "flood",
+          "start": 31.754,
+          "end": 32.142
+        }
+      ]
+    },
+    {
+      "beat": "today",
+      "text": "But the port is still here. And Kerala's boats are still on the water.",
+      "start": 33.0,
+      "end": 39.6,
+      "words": [
+        {
+          "w": "But",
+          "start": 33.1,
+          "end": 33.338
+        },
+        {
+          "w": "the",
+          "start": 33.375,
+          "end": 33.512
+        },
+        {
+          "w": "port",
+          "start": 33.512,
+          "end": 33.938
+        },
+        {
+          "w": "is",
+          "start": 34.0,
+          "end": 34.225
+        },
+        {
+          "w": "still",
+          "start": 34.275,
+          "end": 34.625
+        },
+        {
+          "w": "here",
+          "start": 34.625,
+          "end": 34.988
+        },
+        {
+          "w": "And",
+          "start": 35.888,
+          "end": 36.138
+        },
+        {
+          "w": "Kerala's",
+          "start": 36.15,
+          "end": 36.725
+        },
+        {
+          "w": "boats",
+          "start": 36.725,
+          "end": 37.15
+        },
+        {
+          "w": "are",
+          "start": 37.213,
+          "end": 37.463
+        },
+        {
+          "w": "still",
+          "start": 37.463,
+          "end": 37.875
+        },
+        {
+          "w": "on",
+          "start": 37.95,
+          "end": 38.112
+        },
+        {
+          "w": "the",
+          "start": 38.112,
+          "end": 38.237
+        },
+        {
+          "w": "water",
+          "start": 38.237,
+          "end": 38.725
+        }
+      ]
+    }
+  ],
+  "voiceStatus": "edge:en-IN-PrabhatNeural"
+}
