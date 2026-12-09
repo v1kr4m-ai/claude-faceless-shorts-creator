@@ -1,0 +1,87 @@
+{
+  "title": "How Monsoon Rain Reaches Kerala",
+  "facts": [
+    "Kerala is usually the first state in mainland India to receive the southwest monsoon.",
+    "The India Meteorological Department gives June 1 as the normal date for the monsoon to arrive in Kerala.",
+    "In summer, the Indian landmass heats up faster than the Indian Ocean, and this pulls moist ocean air toward land.",
+    "Monsoon winds reach Kerala from the southwest after crossing the Arabian Sea, where they pick up large amounts of moisture.",
+    "The Western Ghats force the moist air to rise, and as it cools it drops heavy rain on Kerala's windward side.",
+    "The southwest monsoon season runs from June to September and brings about 70 to 75 percent of India's yearly rainfall.",
+    "Kerala gets about 3,000 millimetres of rain in an average year."
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "title": [
+        "Monsoon Express",
+        "lands here first"
+      ],
+      "sub": "Kerala",
+      "color": "#0b3d91",
+      "art": "rain_cloud",
+      "art_pos": "top",
+      "source": "usually the first state in mainland India to receive the southwest monsoon",
+      "say": "The Monsoon Express usually lands in Kerala first."
+    },
+    {
+      "type": "number",
+      "kicker": "Normal arrival",
+      "value": 1,
+      "label": "June",
+      "source": "June 1 as the normal date for the monsoon to arrive in Kerala",
+      "say": "The India Meteorological Department gives June first as the normal arrival date in Kerala."
+    },
+    {
+      "type": "flow",
+      "kicker": "Summer heat",
+      "items": [
+        "Land heats faster",
+        "Ocean lags behind",
+        "Moist air pulled in"
+      ],
+      "source": "the Indian landmass heats up faster than the Indian Ocean, and this pulls moist ocean air toward land",
+      "say": "In summer, the land heats up faster than the ocean, and that pulls moist ocean air toward land."
+    },
+    {
+      "type": "statement",
+      "kicker": "From the southwest",
+      "text": [
+        "Across the",
+        "Arabian Sea"
+      ],
+      "color": "#4db8a8",
+      "source": "reach Kerala from the southwest after crossing the Arabian Sea, where they pick up large amounts of moisture",
+      "say": "The winds cross the Arabian Sea from the southwest, picking up large amounts of moisture on the way."
+    },
+    {
+      "type": "flow",
+      "kicker": "Western Ghats",
+      "items": [
+        "Air hits mountains",
+        "Air rises",
+        "Air cools",
+        "Heavy rain"
+      ],
+      "source": "The Western Ghats force the moist air to rise, and as it cools it drops heavy rain",
+      "say": "The Western Ghats force that moist air to rise. As it cools, it drops heavy rain on Kerala's windward side."
+    },
+    {
+      "type": "number",
+      "kicker": "Kerala, average year",
+      "value": 3000,
+      "label": "millimetres of rain",
+      "stamp": "SOAKED",
+      "source": "Kerala gets about 3,000 millimetres of rain",
+      "say": "The result: Kerala gets about three thousand millimetres of rain in an average year."
+    },
+    {
+      "type": "ring",
+      "kicker": "June to September",
+      "percent": 75,
+      "label": "of India's yearly rain",
+      "stamp": "4 MONTHS",
+      "source": "brings about 70 to 75 percent of India's yearly rainfall",
+      "say": "And in just June to September, the monsoon brings about seventy to seventy-five percent of India's yearly rainfall."
+    }
+  ]
+}

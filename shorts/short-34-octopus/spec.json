@@ -1,0 +1,79 @@
+{
+  "title": "Octopus Hearts and Brains",
+  "facts": [
+    "An octopus has three hearts.",
+    "Two hearts pump blood to the gills and one pumps it to the rest of the body.",
+    "Octopus blood is blue because it uses copper-based hemocyanin.",
+    "An octopus has nine brains: one central brain and one in each of its eight arms."
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "title": [
+        "Octopus",
+        "Hearts and Brains"
+      ],
+      "sub": "The ultimate alien",
+      "source": "An octopus has three hearts.",
+      "say": "An octopus has three hearts."
+    },
+    {
+      "type": "number",
+      "value": 3,
+      "label": "hearts",
+      "unit": "",
+      "kicker": "1 body",
+      "stamp": "3 HEARTS",
+      "source": "An octopus has three hearts.",
+      "say": "Two hearts pump blood to the gills and one pumps it to the rest of the body."
+    },
+    {
+      "type": "compare",
+      "bars": [
+        {
+          "label": "GILLS",
+          "value": 2
+        },
+        {
+          "label": "BODY",
+          "value": 1
+        }
+      ],
+      "unit": "hearts",
+      "kicker": "1 body",
+      "stamp": "2 > 1",
+      "source": "Two hearts pump blood to the gills and one pumps it to the rest of the body.",
+      "say": "Two hearts pump blood to the gills and one pumps it to the rest of the body."
+    },
+    {
+      "type": "ring",
+      "percent": 100,
+      "label": "BLUE BLOOD",
+      "kicker": "Copper-based",
+      "stamp": "BLUE",
+      "source": "Octopus blood is blue because it uses copper-based hemocyanin.",
+      "say": "Octopus blood is blue because it uses copper-based hemocyanin."
+    },
+    {
+      "type": "number",
+      "value": 9,
+      "label": "brains",
+      "unit": "",
+      "kicker": "1 central",
+      "stamp": "9 BRAINS",
+      "source": "An octopus has nine brains: one central brain and one in each of its eight arms.",
+      "say": "An octopus has nine brains: one central brain and one in each of its eight arms."
+    },
+    {
+      "type": "statement",
+      "text": [
+        "Nine brains",
+        "One in each arm"
+      ],
+      "kicker": "Total control",
+      "source": "An octopus has nine brains: one central brain and one in each of its eight arms.",
+      "say": "One central brain and one in each of its eight arms."
+    }
+  ],
+  "host": null
+}

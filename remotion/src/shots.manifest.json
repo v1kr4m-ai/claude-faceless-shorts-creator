@@ -144,8 +144,48 @@
   "transparent": false
  },
  {
+  "id": "Short23Octopus",
+  "durationInSeconds": 27,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transparent": false
+ },
+ {
+  "id": "Short24How",
+  "durationInSeconds": 47.2,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transparent": false
+ },
+ {
   "id": "Short2Math",
   "durationInSeconds": 42,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transparent": false
+ },
+ {
+  "id": "Short30Octopus",
+  "durationInSeconds": 30.433,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transparent": false
+ },
+ {
+  "id": "Short33Honeybees",
+  "durationInSeconds": 24.167,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transparent": false
+ },
+ {
+  "id": "Short34Octopus",
+  "durationInSeconds": 32.3,
   "fps": 30,
   "width": 1080,
   "height": 1920,
@@ -210,6 +250,22 @@
  {
   "id": "Vox1Coffee",
   "durationInSeconds": 40.5,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transparent": false
+ },
+ {
+  "id": "Vox2Kochi",
+  "durationInSeconds": 40.5,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transparent": false
+ },
+ {
+  "id": "Vox3Kochi",
+  "durationInSeconds": 69.5,
   "fps": 30,
   "width": 1080,
   "height": 1920,

@@ -1,0 +1,828 @@
+{
+  "id": "vox-3-kochi-data",
+  "title": "The flood that made Kochi (with data)",
+  "composition": "Vox3Kochi",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 68.8
+  },
+  "vo": [
+    {
+      "text": "One flood may have killed a city, and built another.",
+      "start": 0.4,
+      "end": 4.99,
+      "words": [
+        {
+          "w": "One",
+          "start": 0.492,
+          "end": 0.746
+        },
+        {
+          "w": "flood",
+          "start": 0.746,
+          "end": 1.126
+        },
+        {
+          "w": "may",
+          "start": 1.126,
+          "end": 1.379
+        },
+        {
+          "w": "have",
+          "start": 1.379,
+          "end": 1.668
+        },
+        {
+          "w": "killed",
+          "start": 1.679,
+          "end": 1.991
+        },
+        {
+          "w": "a",
+          "start": 2.06,
+          "end": 2.14
+        },
+        {
+          "w": "city",
+          "start": 2.14,
+          "end": 2.567
+        },
+        {
+          "w": "and",
+          "start": 2.821,
+          "end": 3.017
+        },
+        {
+          "w": "built",
+          "start": 3.017,
+          "end": 3.305
+        },
+        {
+          "w": "another",
+          "start": 3.362,
+          "end": 3.813
+        }
+      ]
+    },
+    {
+      "text": "For centuries, ships came to Muziris, on India's Malabar coast, for black pepper.",
+      "start": 4.7,
+      "end": 11.1,
+      "words": [
+        {
+          "w": "For",
+          "start": 4.79,
+          "end": 5.025
+        },
+        {
+          "w": "centuries",
+          "start": 5.025,
+          "end": 5.652
+        },
+        {
+          "w": "ships",
+          "start": 5.876,
+          "end": 6.202
+        },
+        {
+          "w": "came",
+          "start": 6.202,
+          "end": 6.505
+        },
+        {
+          "w": "to",
+          "start": 6.505,
+          "end": 6.583
+        },
+        {
+          "w": "Muziris",
+          "start": 6.605,
+          "end": 7.088
+        },
+        {
+          "w": "on",
+          "start": 7.266,
+          "end": 7.446
+        },
+        {
+          "w": "India's",
+          "start": 7.524,
+          "end": 7.962
+        },
+        {
+          "w": "Malabar",
+          "start": 7.962,
+          "end": 8.41
+        },
+        {
+          "w": "coast",
+          "start": 8.41,
+          "end": 8.79
+        },
+        {
+          "w": "for",
+          "start": 8.992,
+          "end": 9.228
+        },
+        {
+          "w": "black",
+          "start": 9.228,
+          "end": 9.542
+        },
+        {
+          "w": "pepper",
+          "start": 9.542,
+          "end": 9.956
+        }
+      ]
+    },
+    {
+      "text": "One papyrus from the second century prices a single ship's cargo at about nine million sesterces.",
+      "start": 10.84,
+      "end": 18.4,
+      "words": [
+        {
+          "w": "One",
+          "start": 10.935,
+          "end": 11.186
+        },
+        {
+          "w": "papyrus",
+          "start": 11.186,
+          "end": 11.806
+        },
+        {
+          "w": "from",
+          "start": 11.819,
+          "end": 12.022
+        },
+        {
+          "w": "the",
+          "start": 12.022,
+          "end": 12.116
+        },
+        {
+          "w": "second",
+          "start": 12.116,
+          "end": 12.534
+        },
+        {
+          "w": "century",
+          "start": 12.534,
+          "end": 13.024
+        },
+        {
+          "w": "prices",
+          "start": 13.06,
+          "end": 13.572
+        },
+        {
+          "w": "a",
+          "start": 13.716,
+          "end": 13.823
+        },
+        {
+          "w": "single",
+          "start": 13.823,
+          "end": 14.229
+        },
+        {
+          "w": "ship's",
+          "start": 14.229,
+          "end": 14.563
+        },
+        {
+          "w": "cargo",
+          "start": 14.587,
+          "end": 15.077
+        },
+        {
+          "w": "at",
+          "start": 15.101,
+          "end": 15.375
+        },
+        {
+          "w": "about",
+          "start": 15.387,
+          "end": 15.709
+        },
+        {
+          "w": "nine",
+          "start": 15.756,
+          "end": 16.091
+        },
+        {
+          "w": "million",
+          "start": 16.091,
+          "end": 16.52
+        },
+        {
+          "w": "sesterces",
+          "start": 16.52,
+          "end": 17.225
+        }
+      ]
+    },
+    {
+      "text": "Roman customs took a quarter of it.",
+      "start": 18.13,
+      "end": 21.18,
+      "words": [
+        {
+          "w": "Roman",
+          "start": 18.218,
+          "end": 18.549
+        },
+        {
+          "w": "customs",
+          "start": 18.549,
+          "end": 19.056
+        },
+        {
+          "w": "took",
+          "start": 19.078,
+          "end": 19.255
+        },
+        {
+          "w": "a",
+          "start": 19.266,
+          "end": 19.321
+        },
+        {
+          "w": "quarter",
+          "start": 19.321,
+          "end": 19.707
+        },
+        {
+          "w": "of",
+          "start": 19.707,
+          "end": 19.85
+        },
+        {
+          "w": "it",
+          "start": 19.85,
+          "end": 20.038
+        }
+      ]
+    },
+    {
+      "text": "Then, in thirteen forty-one, the Periyar river is said to have burst its banks.",
+      "start": 20.89,
+      "end": 27.61,
+      "words": [
+        {
+          "w": "Then",
+          "start": 20.985,
+          "end": 21.354
+        },
+        {
+          "w": "in",
+          "start": 21.57,
+          "end": 21.713
+        },
+        {
+          "w": "thirteen",
+          "start": 21.76,
+          "end": 22.284
+        },
+        {
+          "w": "forty-one",
+          "start": 22.284,
+          "end": 22.916
+        },
+        {
+          "w": "the",
+          "start": 23.25,
+          "end": 23.357
+        },
+        {
+          "w": "Periyar",
+          "start": 23.357,
+          "end": 23.846
+        },
+        {
+          "w": "river",
+          "start": 23.846,
+          "end": 24.239
+        },
+        {
+          "w": "is",
+          "start": 24.346,
+          "end": 24.572
+        },
+        {
+          "w": "said",
+          "start": 24.597,
+          "end": 24.907
+        },
+        {
+          "w": "to",
+          "start": 24.977,
+          "end": 25.109
+        },
+        {
+          "w": "have",
+          "start": 25.121,
+          "end": 25.406
+        },
+        {
+          "w": "burst",
+          "start": 25.406,
+          "end": 25.741
+        },
+        {
+          "w": "its",
+          "start": 25.8,
+          "end": 26.015
+        },
+        {
+          "w": "banks",
+          "start": 26.015,
+          "end": 26.491
+        }
+      ]
+    },
+    {
+      "text": "Silt choked the old harbour. Further south, the water opened a new one.",
+      "start": 27.37,
+      "end": 33.77,
+      "words": [
+        {
+          "w": "Silt",
+          "start": 27.46,
+          "end": 27.797
+        },
+        {
+          "w": "choked",
+          "start": 27.853,
+          "end": 28.19
+        },
+        {
+          "w": "the",
+          "start": 28.259,
+          "end": 28.416
+        },
+        {
+          "w": "old",
+          "start": 28.494,
+          "end": 28.753
+        },
+        {
+          "w": "harbour",
+          "start": 28.753,
+          "end": 29.214
+        },
+        {
+          "w": "Further",
+          "start": 30.012,
+          "end": 30.405
+        },
+        {
+          "w": "south",
+          "start": 30.405,
+          "end": 30.788
+        },
+        {
+          "w": "the",
+          "start": 31.047,
+          "end": 31.147
+        },
+        {
+          "w": "water",
+          "start": 31.147,
+          "end": 31.518
+        },
+        {
+          "w": "opened",
+          "start": 31.597,
+          "end": 31.967
+        },
+        {
+          "w": "a",
+          "start": 32.047,
+          "end": 32.137
+        },
+        {
+          "w": "new",
+          "start": 32.137,
+          "end": 32.372
+        },
+        {
+          "w": "one",
+          "start": 32.372,
+          "end": 32.699
+        }
+      ]
+    },
+    {
+      "text": "Traders moved there, and that harbour became the port of Kochi.",
+      "start": 33.55,
+      "end": 38.81,
+      "words": [
+        {
+          "w": "Traders",
+          "start": 33.644,
+          "end": 34.124
+        },
+        {
+          "w": "moved",
+          "start": 34.124,
+          "end": 34.462
+        },
+        {
+          "w": "there",
+          "start": 34.521,
+          "end": 34.918
+        },
+        {
+          "w": "and",
+          "start": 35.223,
+          "end": 35.374
+        },
+        {
+          "w": "that",
+          "start": 35.374,
+          "end": 35.679
+        },
+        {
+          "w": "harbour",
+          "start": 35.679,
+          "end": 36.135
+        },
+        {
+          "w": "became",
+          "start": 36.135,
+          "end": 36.567
+        },
+        {
+          "w": "the",
+          "start": 36.567,
+          "end": 36.672
+        },
+        {
+          "w": "port",
+          "start": 36.672,
+          "end": 37.012
+        },
+        {
+          "w": "of",
+          "start": 37.059,
+          "end": 37.234
+        },
+        {
+          "w": "Kochi",
+          "start": 37.246,
+          "end": 37.655
+        }
+      ]
+    },
+    {
+      "text": "No eyewitness account survives, and some archaeologists still doubt the flood.",
+      "start": 38.54,
+      "end": 44.04,
+      "words": [
+        {
+          "w": "No",
+          "start": 38.627,
+          "end": 38.768
+        },
+        {
+          "w": "eyewitness",
+          "start": 38.833,
+          "end": 39.385
+        },
+        {
+          "w": "account",
+          "start": 39.439,
+          "end": 39.796
+        },
+        {
+          "w": "survives",
+          "start": 39.796,
+          "end": 40.37
+        },
+        {
+          "w": "and",
+          "start": 40.63,
+          "end": 40.792
+        },
+        {
+          "w": "some",
+          "start": 40.792,
+          "end": 41.074
+        },
+        {
+          "w": "archaeologists",
+          "start": 41.128,
+          "end": 41.962
+        },
+        {
+          "w": "still",
+          "start": 42.016,
+          "end": 42.298
+        },
+        {
+          "w": "doubt",
+          "start": 42.298,
+          "end": 42.547
+        },
+        {
+          "w": "the",
+          "start": 42.547,
+          "end": 42.666
+        },
+        {
+          "w": "flood",
+          "start": 42.666,
+          "end": 43.034
+        }
+      ]
+    },
+    {
+      "text": "But water can still redraw this coast. In twenty eighteen, Kerala had its worst flood since nineteen twenty-four.",
+      "start": 43.85,
+      "end": 52.35,
+      "words": [
+        {
+          "w": "But",
+          "start": 43.937,
+          "end": 44.134
+        },
+        {
+          "w": "water",
+          "start": 44.134,
+          "end": 44.538
+        },
+        {
+          "w": "can",
+          "start": 44.55,
+          "end": 44.801
+        },
+        {
+          "w": "still",
+          "start": 44.801,
+          "end": 45.108
+        },
+        {
+          "w": "redraw",
+          "start": 45.108,
+          "end": 45.468
+        },
+        {
+          "w": "this",
+          "start": 45.468,
+          "end": 45.709
+        },
+        {
+          "w": "coast",
+          "start": 45.72,
+          "end": 46.091
+        },
+        {
+          "w": "In",
+          "start": 46.868,
+          "end": 46.988
+        },
+        {
+          "w": "twenty",
+          "start": 47.032,
+          "end": 47.437
+        },
+        {
+          "w": "eighteen",
+          "start": 47.491,
+          "end": 47.962
+        },
+        {
+          "w": "Kerala",
+          "start": 48.235,
+          "end": 48.596
+        },
+        {
+          "w": "had",
+          "start": 48.596,
+          "end": 48.826
+        },
+        {
+          "w": "its",
+          "start": 48.836,
+          "end": 49.033
+        },
+        {
+          "w": "worst",
+          "start": 49.077,
+          "end": 49.438
+        },
+        {
+          "w": "flood",
+          "start": 49.482,
+          "end": 49.799
+        },
+        {
+          "w": "since",
+          "start": 49.799,
+          "end": 50.138
+        },
+        {
+          "w": "nineteen",
+          "start": 50.192,
+          "end": 50.695
+        },
+        {
+          "w": "twenty-four",
+          "start": 50.695,
+          "end": 51.264
+        }
+      ]
+    },
+    {
+      "text": "From space, farmland looked like a lake.",
+      "start": 52.13,
+      "end": 55.85,
+      "words": [
+        {
+          "w": "From",
+          "start": 52.219,
+          "end": 52.466
+        },
+        {
+          "w": "space",
+          "start": 52.466,
+          "end": 52.924
+        },
+        {
+          "w": "farmland",
+          "start": 53.114,
+          "end": 53.651
+        },
+        {
+          "w": "looked",
+          "start": 53.651,
+          "end": 53.931
+        },
+        {
+          "w": "like",
+          "start": 53.975,
+          "end": 54.243
+        },
+        {
+          "w": "a",
+          "start": 54.243,
+          "end": 54.3
+        },
+        {
+          "w": "lake",
+          "start": 54.3,
+          "end": 54.635
+        }
+      ]
+    },
+    {
+      "text": "Today, Kochi's container terminal handles the equivalent of over eight hundred thousand containers a year.",
+      "start": 55.53,
+      "end": 62.73,
+      "words": [
+        {
+          "w": "Today",
+          "start": 55.62,
+          "end": 55.925
+        },
+        {
+          "w": "Kochi's",
+          "start": 56.273,
+          "end": 56.679
+        },
+        {
+          "w": "container",
+          "start": 56.712,
+          "end": 57.208
+        },
+        {
+          "w": "terminal",
+          "start": 57.208,
+          "end": 57.669
+        },
+        {
+          "w": "handles",
+          "start": 57.669,
+          "end": 58.142
+        },
+        {
+          "w": "the",
+          "start": 58.142,
+          "end": 58.311
+        },
+        {
+          "w": "equivalent",
+          "start": 58.357,
+          "end": 58.886
+        },
+        {
+          "w": "of",
+          "start": 58.998,
+          "end": 59.213
+        },
+        {
+          "w": "over",
+          "start": 59.268,
+          "end": 59.572
+        },
+        {
+          "w": "eight",
+          "start": 59.663,
+          "end": 59.865
+        },
+        {
+          "w": "hundred",
+          "start": 59.888,
+          "end": 60.214
+        },
+        {
+          "w": "thousand",
+          "start": 60.214,
+          "end": 60.609
+        },
+        {
+          "w": "containers",
+          "start": 60.631,
+          "end": 61.216
+        },
+        {
+          "w": "a",
+          "start": 61.273,
+          "end": 61.363
+        },
+        {
+          "w": "year",
+          "start": 61.363,
+          "end": 61.678
+        }
+      ]
+    },
+    {
+      "text": "Muziris is gone. But Kerala's boats are still on the water.",
+      "start": 62.52,
+      "end": 68.31,
+      "words": [
+        {
+          "w": "Muziris",
+          "start": 62.62,
+          "end": 63.082
+        },
+        {
+          "w": "is",
+          "start": 63.145,
+          "end": 63.332
+        },
+        {
+          "w": "gone",
+          "start": 63.332,
+          "end": 63.758
+        },
+        {
+          "w": "But",
+          "start": 64.645,
+          "end": 64.882
+        },
+        {
+          "w": "Kerala's",
+          "start": 64.895,
+          "end": 65.47
+        },
+        {
+          "w": "boats",
+          "start": 65.47,
+          "end": 65.882
+        },
+        {
+          "w": "are",
+          "start": 65.945,
+          "end": 66.183
+        },
+        {
+          "w": "still",
+          "start": 66.183,
+          "end": 66.582
+        },
+        {
+          "w": "on",
+          "start": 66.645,
+          "end": 66.807
+        },
+        {
+          "w": "the",
+          "start": 66.807,
+          "end": 66.92
+        },
+        {
+          "w": "water",
+          "start": 66.92,
+          "end": 67.408
+        }
+      ]
+    }
+  ],
+  "voiceStatus": "edge:en-IN-PrabhatNeural"
+}

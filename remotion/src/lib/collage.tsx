@@ -329,7 +329,7 @@ export const SerifStatement: React.FC<{
   const allIn = at + words.length * 3 + 10;
   return (
     <Layer x={x} y={y} w={w} at={at} dur={1} enter="none" depth={depth} drift={0.5} z={z}>
-      <div style={{ fontFamily: FONT_EDITORIAL, fontSize: size, fontWeight: 700, color, textAlign: align, lineHeight: backing ? 1.42 : 1.22, margin: 0 }}>
+      <div style={{ fontFamily: `'${FONT_EDITORIAL}'`, fontSize: size, fontWeight: 700, color, textAlign: align, lineHeight: backing ? 1.42 : 1.22, margin: 0 }}>
         {words.map((wd, i) => {
           const p = interpolate(frame, [at + i * 3, at + i * 3 + 9], [0, 1], { easing: EASE_OUT, ...clamp });
           const sweep = wd.hl ? interpolate(frame, [allIn, allIn + 12], [0, 100], { easing: EASE_INOUT, ...clamp }) : 0;
@@ -388,7 +388,7 @@ export const RubberStamp: React.FC<{
       >
         <div
           style={{
-            fontFamily: FONT_EDITORIAL,
+            fontFamily: `'${FONT_EDITORIAL}'`,
             fontWeight: 900,
             fontSize: size,
             letterSpacing: size * 0.08,
