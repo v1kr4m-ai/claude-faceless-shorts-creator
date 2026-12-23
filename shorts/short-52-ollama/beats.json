@@ -1,0 +1,780 @@
+{
+  "id": "short-52-ollama",
+  "title": "Ollama Sync LM Studio",
+  "composition": "Short52Ollama",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 62
+  },
+  "voiceStatus": "piper:en_US-ryan-medium",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "Sync Ollama models with LM Studio using a single one‑liner command that auto‑downloads the latest tool.",
+      "start": 0.4,
+      "end": 6.21,
+      "words": [
+        {
+          "w": "Sync",
+          "start": 0.4,
+          "end": 0.658
+        },
+        {
+          "w": "Ollama",
+          "start": 0.658,
+          "end": 1.045
+        },
+        {
+          "w": "models",
+          "start": 1.045,
+          "end": 1.433
+        },
+        {
+          "w": "with",
+          "start": 1.433,
+          "end": 1.691
+        },
+        {
+          "w": "LM",
+          "start": 1.691,
+          "end": 1.82
+        },
+        {
+          "w": "Studio",
+          "start": 1.82,
+          "end": 2.207
+        },
+        {
+          "w": "using",
+          "start": 2.207,
+          "end": 2.53
+        },
+        {
+          "w": "a",
+          "start": 2.53,
+          "end": 2.595
+        },
+        {
+          "w": "single",
+          "start": 2.595,
+          "end": 2.982
+        },
+        {
+          "w": "one‑liner",
+          "start": 2.982,
+          "end": 3.563
+        },
+        {
+          "w": "command",
+          "start": 3.563,
+          "end": 4.015
+        },
+        {
+          "w": "that",
+          "start": 4.015,
+          "end": 4.273
+        },
+        {
+          "w": "auto‑downloads",
+          "start": 4.273,
+          "end": 5.176
+        },
+        {
+          "w": "the",
+          "start": 5.176,
+          "end": 5.37
+        },
+        {
+          "w": "latest",
+          "start": 5.37,
+          "end": 5.757
+        },
+        {
+          "w": "tool.",
+          "start": 5.757,
+          "end": 6.08
+        }
+      ]
+    },
+    {
+      "beat": "statement",
+      "text": "Both LM Studio and Ollama must be installed, and Windows users need Administrator privileges for hard link creation.",
+      "start": 7.15,
+      "end": 14.11,
+      "words": [
+        {
+          "w": "Both",
+          "start": 7.15,
+          "end": 7.31
+        },
+        {
+          "w": "LM",
+          "start": 7.31,
+          "end": 7.63
+        },
+        {
+          "w": "Studio",
+          "start": 7.63,
+          "end": 8.11
+        },
+        {
+          "w": "and",
+          "start": 8.11,
+          "end": 8.47
+        },
+        {
+          "w": "Ollama",
+          "start": 8.47,
+          "end": 8.91
+        },
+        {
+          "w": "must",
+          "start": 8.91,
+          "end": 9.13
+        },
+        {
+          "w": "be",
+          "start": 9.13,
+          "end": 9.27
+        },
+        {
+          "w": "installed,",
+          "start": 9.27,
+          "end": 9.87
+        },
+        {
+          "w": "and",
+          "start": 10.21,
+          "end": 10.31
+        },
+        {
+          "w": "Windows",
+          "start": 10.31,
+          "end": 10.61
+        },
+        {
+          "w": "users",
+          "start": 10.61,
+          "end": 11.05
+        },
+        {
+          "w": "need",
+          "start": 11.05,
+          "end": 11.35
+        },
+        {
+          "w": "Administrator",
+          "start": 11.35,
+          "end": 12.09
+        },
+        {
+          "w": "privileges",
+          "start": 12.09,
+          "end": 12.65
+        },
+        {
+          "w": "for",
+          "start": 12.65,
+          "end": 12.99
+        },
+        {
+          "w": "hard",
+          "start": 12.99,
+          "end": 13.21
+        },
+        {
+          "w": "link",
+          "start": 13.21,
+          "end": 13.39
+        },
+        {
+          "w": "creation.",
+          "start": 13.39,
+          "end": 13.87
+        }
+      ]
+    },
+    {
+      "beat": "statement",
+      "text": "The quick method downloads the sync utility, runs it with your paths, then deletes the executable automatically.",
+      "start": 14.7,
+      "end": 20.56,
+      "words": [
+        {
+          "w": "The",
+          "start": 14.7,
+          "end": 14.78
+        },
+        {
+          "w": "quick",
+          "start": 14.78,
+          "end": 14.98
+        },
+        {
+          "w": "method",
+          "start": 14.98,
+          "end": 15.34
+        },
+        {
+          "w": "downloads",
+          "start": 15.34,
+          "end": 15.8
+        },
+        {
+          "w": "the",
+          "start": 15.8,
+          "end": 16.06
+        },
+        {
+          "w": "sync",
+          "start": 16.06,
+          "end": 16.26
+        },
+        {
+          "w": "utility,",
+          "start": 16.26,
+          "end": 16.72
+        },
+        {
+          "w": "runs",
+          "start": 17.12,
+          "end": 17.3
+        },
+        {
+          "w": "it",
+          "start": 17.3,
+          "end": 17.46
+        },
+        {
+          "w": "with",
+          "start": 17.46,
+          "end": 17.58
+        },
+        {
+          "w": "your",
+          "start": 17.58,
+          "end": 17.7
+        },
+        {
+          "w": "paths,",
+          "start": 17.7,
+          "end": 18.18
+        },
+        {
+          "w": "then",
+          "start": 18.46,
+          "end": 18.54
+        },
+        {
+          "w": "deletes",
+          "start": 18.54,
+          "end": 18.92
+        },
+        {
+          "w": "the",
+          "start": 18.92,
+          "end": 19.1
+        },
+        {
+          "w": "executable",
+          "start": 19.1,
+          "end": 19.82
+        },
+        {
+          "w": "automatically.",
+          "start": 19.82,
+          "end": 20.32
+        }
+      ]
+    },
+    {
+      "beat": "statement",
+      "text": "Windows PowerShell example: Invoke‑WebRequest -Uri \"https://github.com/qaribhaider/ollama-to-lmstudio-symlinks/releases/latest/download/ollama-symlinks-windows-amd64.exe\" -OutFile \"lmsync.exe\"; .\\lmsync.exe --hardlinks --ollama-dir=\"F:\\Ollama\\Models\"; Remove‑Item \"lmsync.exe\".",
+      "start": 21.85,
+      "end": 31.5,
+      "words": [
+        {
+          "w": "Windows",
+          "start": 21.85,
+          "end": 21.877
+        },
+        {
+          "w": "PowerShell",
+          "start": 21.877,
+          "end": 21.916
+        },
+        {
+          "w": "example:",
+          "start": 21.916,
+          "end": 21.947
+        },
+        {
+          "w": "Invoke‑WebRequest",
+          "start": 21.947,
+          "end": 22.013
+        },
+        {
+          "w": "-Uri",
+          "start": 22.013,
+          "end": 22.029
+        },
+        {
+          "w": "\"https://github.com/qaribhaider/ollama-to-lmstudio-symlinks/releases/latest/download/ollama-symlinks-windows-amd64.exe\"",
+          "start": 22.029,
+          "end": 22.492
+        },
+        {
+          "w": "-OutFile",
+          "start": 22.492,
+          "end": 22.523
+        },
+        {
+          "w": "\"lmsync.exe\";",
+          "start": 22.523,
+          "end": 22.574
+        },
+        {
+          "w": ".\\lmsync.exe",
+          "start": 22.574,
+          "end": 22.62
+        },
+        {
+          "w": "--hardlinks",
+          "start": 22.62,
+          "end": 22.663
+        },
+        {
+          "w": "--ollama-dir=\"F:\\Ollama\\Models\";",
+          "start": 22.663,
+          "end": 22.788
+        },
+        {
+          "w": "Remove‑Item",
+          "start": 22.788,
+          "end": 22.83
+        },
+        {
+          "w": "\"lmsync.exe\".",
+          "start": 22.83,
+          "end": 22.881
+        }
+      ]
+    },
+    {
+      "beat": "statement",
+      "text": "macOS (Apple Silicon) example: curl -s https://api.github.com/repos/qaribhaider/ollama-to-lmstudio-symlinks/releases/latest | grep \"browser_download_url.*darwin-arm64\" | cut -d : -f 2,3 | tr -d \\\" | wget -qi - && chmod +x ollama-symlinks-darwin-arm64 && ./ollama-symlinks-darwin-arm64.",
+      "start": 27.4,
+      "end": 39.71,
+      "words": [
+        {
+          "w": "macOS",
+          "start": 29.404,
+          "end": 29.559
+        },
+        {
+          "w": "(Apple",
+          "start": 29.559,
+          "end": 29.745
+        },
+        {
+          "w": "Silicon)",
+          "start": 29.745,
+          "end": 29.992
+        },
+        {
+          "w": "example:",
+          "start": 29.992,
+          "end": 30.239
+        },
+        {
+          "w": "curl",
+          "start": 30.239,
+          "end": 30.364
+        },
+        {
+          "w": "-s",
+          "start": 30.364,
+          "end": 30.426
+        },
+        {
+          "w": "https://api.github.com/repos/qaribhaider/ollama-to-lmstudio-symlinks/releases/latest",
+          "start": 30.426,
+          "end": 33.025
+        },
+        {
+          "w": "|",
+          "start": 33.025,
+          "end": 33.056
+        },
+        {
+          "w": "grep",
+          "start": 33.056,
+          "end": 33.179
+        },
+        {
+          "w": "\"browser_download_url.*darwin-arm64\"",
+          "start": 33.179,
+          "end": 34.294
+        },
+        {
+          "w": "|",
+          "start": 34.294,
+          "end": 34.324
+        },
+        {
+          "w": "cut",
+          "start": 34.324,
+          "end": 34.417
+        },
+        {
+          "w": "-d",
+          "start": 34.417,
+          "end": 34.479
+        },
+        {
+          "w": ":",
+          "start": 34.479,
+          "end": 34.511
+        },
+        {
+          "w": "-f",
+          "start": 34.511,
+          "end": 34.572
+        },
+        {
+          "w": "2,3",
+          "start": 34.572,
+          "end": 34.665
+        },
+        {
+          "w": "|",
+          "start": 34.665,
+          "end": 34.696
+        },
+        {
+          "w": "tr",
+          "start": 34.696,
+          "end": 34.758
+        },
+        {
+          "w": "-d",
+          "start": 34.758,
+          "end": 34.82
+        },
+        {
+          "w": "\\\"",
+          "start": 34.82,
+          "end": 34.882
+        },
+        {
+          "w": "|",
+          "start": 34.882,
+          "end": 34.912
+        },
+        {
+          "w": "wget",
+          "start": 34.912,
+          "end": 35.037
+        },
+        {
+          "w": "-qi",
+          "start": 35.037,
+          "end": 35.129
+        },
+        {
+          "w": "-",
+          "start": 35.129,
+          "end": 35.16
+        },
+        {
+          "w": "&&",
+          "start": 35.16,
+          "end": 35.222
+        },
+        {
+          "w": "chmod",
+          "start": 35.222,
+          "end": 35.376
+        },
+        {
+          "w": "+x",
+          "start": 35.376,
+          "end": 35.438
+        },
+        {
+          "w": "ollama-symlinks-darwin-arm64",
+          "start": 35.438,
+          "end": 36.305
+        },
+        {
+          "w": "&&",
+          "start": 36.305,
+          "end": 36.367
+        },
+        {
+          "w": "./ollama-symlinks-darwin-arm64.",
+          "start": 36.367,
+          "end": 37.326
+        }
+      ]
+    },
+    {
+      "beat": "statement",
+      "text": "Linux (Ubuntu/Debian/CentOS) example: curl -s https://api.github.com/repos/qaribhaider/ollama-to-lmstudio-symlinks/releases/latest | grep \"browser_download_url.*linux-amd64\" | cut -d : -f 2,3 | tr -d \\\" | wget -qi - && chmod +x ollama-symlinks-linux-amd64 && ./ollama-symlinks-linux-amd64.",
+      "start": 39.75,
+      "end": 51.66,
+      "words": [
+        {
+          "w": "Linux",
+          "start": 39.75,
+          "end": 39.978
+        },
+        {
+          "w": "(Ubuntu/Debian/CentOS)",
+          "start": 39.978,
+          "end": 40.978
+        },
+        {
+          "w": "example:",
+          "start": 40.978,
+          "end": 41.343
+        },
+        {
+          "w": "curl",
+          "start": 41.343,
+          "end": 41.524
+        },
+        {
+          "w": "-s",
+          "start": 41.524,
+          "end": 41.616
+        },
+        {
+          "w": "https://api.github.com/repos/qaribhaider/ollama-to-lmstudio-symlinks/releases/latest",
+          "start": 41.616,
+          "end": 45.437
+        },
+        {
+          "w": "|",
+          "start": 45.437,
+          "end": 45.483
+        },
+        {
+          "w": "grep",
+          "start": 45.483,
+          "end": 45.665
+        },
+        {
+          "w": "\"browser_download_url.*linux-amd64\"",
+          "start": 45.665,
+          "end": 47.256
+        },
+        {
+          "w": "|",
+          "start": 47.256,
+          "end": 47.303
+        },
+        {
+          "w": "cut",
+          "start": 47.303,
+          "end": 47.439
+        },
+        {
+          "w": "-d",
+          "start": 47.439,
+          "end": 47.529
+        },
+        {
+          "w": ":",
+          "start": 47.529,
+          "end": 47.576
+        },
+        {
+          "w": "-f",
+          "start": 47.576,
+          "end": 47.666
+        },
+        {
+          "w": "2,3",
+          "start": 47.666,
+          "end": 47.802
+        },
+        {
+          "w": "|",
+          "start": 47.802,
+          "end": 47.849
+        },
+        {
+          "w": "tr",
+          "start": 47.849,
+          "end": 47.939
+        },
+        {
+          "w": "-d",
+          "start": 47.939,
+          "end": 48.03
+        },
+        {
+          "w": "\\\"",
+          "start": 48.03,
+          "end": 48.122
+        },
+        {
+          "w": "|",
+          "start": 48.122,
+          "end": 48.167
+        },
+        {
+          "w": "wget",
+          "start": 48.167,
+          "end": 48.348
+        },
+        {
+          "w": "-qi",
+          "start": 48.348,
+          "end": 48.485
+        },
+        {
+          "w": "-",
+          "start": 48.485,
+          "end": 48.531
+        },
+        {
+          "w": "&&",
+          "start": 48.531,
+          "end": 48.621
+        },
+        {
+          "w": "chmod",
+          "start": 48.621,
+          "end": 48.849
+        },
+        {
+          "w": "+x",
+          "start": 48.849,
+          "end": 48.94
+        },
+        {
+          "w": "ollama-symlinks-linux-amd64",
+          "start": 48.94,
+          "end": 50.168
+        },
+        {
+          "w": "&&",
+          "start": 50.168,
+          "end": 50.259
+        },
+        {
+          "w": "./ollama-symlinks-linux-amd64.",
+          "start": 50.259,
+          "end": 51.624
+        }
+      ]
+    },
+    {
+      "beat": "statement",
+      "text": "Use --ollama-dir and --lmstudio-dir flags for custom paths, clean ghost models with .\\lmsync.exe cleanup, or reverse sync with --reverse.”}.",
+      "start": 51.7,
+      "end": 57.17,
+      "words": [
+        {
+          "w": "Use",
+          "start": 51.7,
+          "end": 51.827
+        },
+        {
+          "w": "--ollama-dir",
+          "start": 51.827,
+          "end": 52.334
+        },
+        {
+          "w": "and",
+          "start": 52.334,
+          "end": 52.461
+        },
+        {
+          "w": "--lmstudio-dir",
+          "start": 52.461,
+          "end": 53.053
+        },
+        {
+          "w": "flags",
+          "start": 53.053,
+          "end": 53.265
+        },
+        {
+          "w": "for",
+          "start": 53.265,
+          "end": 53.392
+        },
+        {
+          "w": "custom",
+          "start": 53.392,
+          "end": 53.646
+        },
+        {
+          "w": "paths,",
+          "start": 53.646,
+          "end": 53.899
+        },
+        {
+          "w": "clean",
+          "start": 53.899,
+          "end": 54.111
+        },
+        {
+          "w": "ghost",
+          "start": 54.111,
+          "end": 54.322
+        },
+        {
+          "w": "models",
+          "start": 54.322,
+          "end": 54.576
+        },
+        {
+          "w": "with",
+          "start": 54.576,
+          "end": 54.745
+        },
+        {
+          "w": ".\\lmsync.exe",
+          "start": 54.745,
+          "end": 55.253
+        },
+        {
+          "w": "cleanup,",
+          "start": 55.253,
+          "end": 55.591
+        },
+        {
+          "w": "or",
+          "start": 55.591,
+          "end": 55.676
+        },
+        {
+          "w": "reverse",
+          "start": 55.676,
+          "end": 55.972
+        },
+        {
+          "w": "sync",
+          "start": 55.972,
+          "end": 56.141
+        },
+        {
+          "w": "with",
+          "start": 56.141,
+          "end": 56.31
+        },
+        {
+          "w": "--reverse.”}.",
+          "start": 56.31,
+          "end": 56.86
+        }
+      ]
+    }
+  ]
+}

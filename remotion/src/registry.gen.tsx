@@ -24,16 +24,36 @@ import Shot20, { compositionConfig as cfg20 } from './shots/short-2/Short2Math';
 import Shot21, { compositionConfig as cfg21 } from './shots/short-30/Short30Octopus';
 import Shot22, { compositionConfig as cfg22 } from './shots/short-33/Short33Honeybees';
 import Shot23, { compositionConfig as cfg23 } from './shots/short-34/Short34Octopus';
-import Shot24, { compositionConfig as cfg24 } from './shots/short-3/Short3Algo';
-import Shot25, { compositionConfig as cfg25 } from './shots/short-4/Short4Reflog';
-import Shot26, { compositionConfig as cfg26 } from './shots/short-5/Short5Monty';
-import Shot27, { compositionConfig as cfg27 } from './shots/short-6/Short6Sheet';
-import Shot28, { compositionConfig as cfg28 } from './shots/short-7/Short7Kids';
-import Shot29, { compositionConfig as cfg29 } from './shots/short-8/Short8Phish';
-import Shot30, { compositionConfig as cfg30 } from './shots/short-9/Short9Chords';
-import Shot31, { compositionConfig as cfg31 } from './shots/vox-1/Vox1Coffee';
-import Shot32, { compositionConfig as cfg32 } from './shots/vox-2/Vox2Kochi';
-import Shot33, { compositionConfig as cfg33 } from './shots/vox-3/Vox3Kochi';
+import Shot24, { compositionConfig as cfg24 } from './shots/short-37/Short37Sshtunnel';
+import Shot25, { compositionConfig as cfg25 } from './shots/short-38/Short38Rainbow';
+import Shot26, { compositionConfig as cfg26 } from './shots/short-39/Short39Rainbow';
+import Shot27, { compositionConfig as cfg27 } from './shots/short-3/Short3Algo';
+import Shot28, { compositionConfig as cfg28 } from './shots/short-40/Short40Rainbow';
+import Shot29, { compositionConfig as cfg29 } from './shots/short-41/Short41Blue';
+import Shot30, { compositionConfig as cfg30 } from './shots/short-42/Short42Sshvis';
+import Shot31, { compositionConfig as cfg31 } from './shots/short-43/Short43Sshnew';
+import Shot32, { compositionConfig as cfg32 } from './shots/short-44/Short44Sshtwo';
+import Shot33, { compositionConfig as cfg33 } from './shots/short-45/Short45Zipper';
+import Shot34, { compositionConfig as cfg34 } from './shots/short-46/Short46Sshthree';
+import Shot35, { compositionConfig as cfg35 } from './shots/short-47/Short47Cable';
+import Shot36, { compositionConfig as cfg36 } from './shots/short-48/Short48History';
+import Shot37, { compositionConfig as cfg37 } from './shots/short-49/Short49Telegram';
+import Shot38, { compositionConfig as cfg38 } from './shots/short-4/Short4Reflog';
+import Shot39, { compositionConfig as cfg39 } from './shots/short-50/Short50Telegram';
+import Shot40, { compositionConfig as cfg40 } from './shots/short-52/Short52Ollama';
+import Shot41, { compositionConfig as cfg41 } from './shots/short-53/Short53Ollama';
+import Shot42, { compositionConfig as cfg42 } from './shots/short-54/Short54Ollama';
+import Shot43, { compositionConfig as cfg43 } from './shots/short-55/Short55Ollama';
+import Shot44, { compositionConfig as cfg44 } from './shots/short-56/Short56Claude';
+import Shot45, { compositionConfig as cfg45 } from './shots/short-57/Short57Ngif';
+import Shot46, { compositionConfig as cfg46 } from './shots/short-5/Short5Monty';
+import Shot47, { compositionConfig as cfg47 } from './shots/short-6/Short6Sheet';
+import Shot48, { compositionConfig as cfg48 } from './shots/short-7/Short7Kids';
+import Shot49, { compositionConfig as cfg49 } from './shots/short-8/Short8Phish';
+import Shot50, { compositionConfig as cfg50 } from './shots/short-9/Short9Chords';
+import Shot51, { compositionConfig as cfg51 } from './shots/vox-1/Vox1Coffee';
+import Shot52, { compositionConfig as cfg52 } from './shots/vox-2/Vox2Kochi';
+import Shot53, { compositionConfig as cfg53 } from './shots/vox-3/Vox3Kochi';
 
 export const shots: { Comp: React.FC; config: any }[] = [
   { Comp: Shot0 as React.FC, config: cfg0 },
@@ -70,4 +90,24 @@ export const shots: { Comp: React.FC; config: any }[] = [
   { Comp: Shot31 as React.FC, config: cfg31 },
   { Comp: Shot32 as React.FC, config: cfg32 },
   { Comp: Shot33 as React.FC, config: cfg33 },
+  { Comp: Shot34 as React.FC, config: cfg34 },
+  { Comp: Shot35 as React.FC, config: cfg35 },
+  { Comp: Shot36 as React.FC, config: cfg36 },
+  { Comp: Shot37 as React.FC, config: cfg37 },
+  { Comp: Shot38 as React.FC, config: cfg38 },
+  { Comp: Shot39 as React.FC, config: cfg39 },
+  { Comp: Shot40 as React.FC, config: cfg40 },
+  { Comp: Shot41 as React.FC, config: cfg41 },
+  { Comp: Shot42 as React.FC, config: cfg42 },
+  { Comp: Shot43 as React.FC, config: cfg43 },
+  { Comp: Shot44 as React.FC, config: cfg44 },
+  { Comp: Shot45 as React.FC, config: cfg45 },
+  { Comp: Shot46 as React.FC, config: cfg46 },
+  { Comp: Shot47 as React.FC, config: cfg47 },
+  { Comp: Shot48 as React.FC, config: cfg48 },
+  { Comp: Shot49 as React.FC, config: cfg49 },
+  { Comp: Shot50 as React.FC, config: cfg50 },
+  { Comp: Shot51 as React.FC, config: cfg51 },
+  { Comp: Shot52 as React.FC, config: cfg52 },
+  { Comp: Shot53 as React.FC, config: cfg53 },
 ];

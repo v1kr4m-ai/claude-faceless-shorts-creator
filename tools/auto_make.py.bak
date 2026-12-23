@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""
+auto_make.py — topic (+ facts) in, finished video out. No AI tool-calling needed.
+
+  python tools/auto_make.py "ssh tunneling" --facts "ssh -L forwards a local port to a remote host. ssh -R ..."
+  python tools/auto_make.py "ssh tunneling" --facts-file facts.txt
+  python tools/auto_make.py "ssh tunneling"            # model drafts facts, you confirm them (y/N)
+  python tools/auto_make.py "ssh tunneling" --yes      # accept drafted facts without asking
+
+How: the local Ollama model is asked for the spec as strict JSON (Ollama enforces the schema, so the
+format cannot be wrong). THIS script creates the folder, saves spec.json, runs the checks, feeds any
+error back to the model for a fix (up to 4 tries), then runs offline_make.py. "facts" in the spec is
+always set by this script from YOUR facts; the model cannot change it.
+
+Options: --model (default qwen2.5:7b; fits an 8 GB GPU)  --host (default: 127.0.0.1:11435, else 11434)
+         --slug one-word-name   --check-only (stop before the build)
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ALLOWED = {  # fields kept per scene type (the schema forces every field to exist; junk is dropped)
+    "hook": ["title", "sub", "color"],
+    "number": ["value", "label", "unit", "kicker", "stamp", "color"],
+    "compare": ["bars", "unit", "kicker", "stamp", "color"],
+    "points": ["items", "kicker", "color"],
+    "flow": ["items", "kicker", "color"],
+    "ring": ["percent", "label", "kicker", "stamp", "color"],
+    "statement": ["text", "kicker", "color"],
+}
+STR, NUM, STRS = {"type": "string"}, {"type": "number"}, {"type": "array", "items": {"type": "string"}}
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "title": STR,
+        "scenes": {"type": "array", "minItems": 3, "maxItems": 7, "items": {
+            "type": "object",
+            "properties": {
+                "type": {"type": "string", "enum": list(ALLOWED)},
+                "say": STR, "source": STR,
+                "title": STRS, "sub": STR, "text": STRS, "items": STRS,
+                "value": NUM, "percent": NUM, "label": STR, "unit": STR,
+                "kicker": STR, "stamp": STR, "color": STR,
+                "bars": {"type": "array", "items": {"type": "object", "properties": {"label": STR, "value": NUM},
+                                                    "required": ["label", "value"]}},
+            },
+            "required": ["type", "say", "source"],
+        }},
+    },
+    "required": ["title", "scenes"],
+}
+
+
+def die(msg):
+    sys.exit(f"auto_make: {msg}")
+
+
+def pick_host(h):
+    for cand in ([h] if h else ["127.0.0.1:11435", "127.0.0.1:11434"]):
+        try:
+            urllib.request.urlopen(f"http://{cand}/api/version", timeout=3).read()
+            return cand
+        except Exception:
+            continue
+    die("no Ollama server answered on 11435 or 11434. Start Ollama (or use Start-OfflineVideo.cmd) first.")
+
+
+GPU_LAYERS = [None, 8, 4, 0]  # on a CUDA out-of-memory crash retry with fewer layers on the GPU (slower, safer)
+
+
+def chat(host, model, messages, schema=None):
+    err = ""
+    for layers in GPU_LAYERS:
+        opts = {"temperature": 0.3}
+        if layers is not None:
+            opts["num_gpu"] = layers
+            print(f"  retrying with {layers} layers on the GPU...")
+        body = {"model": model, "messages": messages, "stream": False, "think": False, "options": opts}
+        if schema:
+            body["format"] = schema
+        req = urllib.request.Request(f"http://{host}/api/chat", json.dumps(body).encode(),
+                                     {"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=3600) as r:
+                return json.load(r)["message"]["content"]
+        except urllib.error.HTTPError as e:
+            err = f"Ollama error {e.code}: {e.read().decode('utf-8', 'replace')[:300]}"
+            if e.code != 500:
+                break
+    die(err + "\n(out of memory = close other programs, or pick a smaller --model)")
+
+
+def format_rules():
+    s = open(os.path.join(ROOT, "OLLAMA.md"), encoding="utf-8").read()
+    return s[s.index("### Scene types"):] if "### Scene types" in s else ""
+
+
+def example():
+    """A worked example (a different topic) helps small models more than rules do."""
+    p = os.path.join(ROOT, "shorts", "short-0-template", "spec.json")
+    try:
+        d = json.load(open(p, encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    d.pop("facts", None)
+    return "\n\nEXAMPLE OF THE EXPECTED OUTPUT (a different topic; copy the shape, not the words):\n" + json.dumps(d)
+
+
+def draft_facts(host, model, topic):
+    out = chat(host, model, [{"role": "user", "content":
+        f"List 5 short, well-established, TRUE facts about: {topic}. One per line, a plain sentence each, "
+        "no numbering, no extra text. Only include facts you are certain of."}])
+    lines = [re.sub(r"^[\s\-*\d.)]+", "", l).strip() for l in out.splitlines()]
+    return [l for l in lines if len(l.split()) >= 4][:6]
+
+
+def shorten(say, limit=30):
+    """Keep whole sentences while they fit in `limit` words (at least the first one)."""
+    out, n = [], 0
+    for s in re.split(r"(?<=[.!?])\s+", say.strip()):
+        w = len(s.split())
+        if out and n + w > limit:
+            break
+        out.append(s)
+        n += w
+    return " ".join(out)
+
+
+def lines_of(words, n=3, size=3):
+    """Cut a phrase into up to n short display lines of `size` words."""
+    w = words.split()
+    return [" ".join(w[i:i + size]) for i in range(0, min(len(w), n * size), size)]
+
+
+def clean(scene, title=""):
+    """Repair the usual small-model slips so the spec passes the checks."""
+    t = scene.get("type")
+    say = scene["say"].strip()
+    say = ". ".join(l.strip(" .") for l in say.splitlines() if l.strip(" .")) + "." if "\n" in say else say
+    keep = {"type": t, "say": shorten(say), "source": scene["source"].strip().replace("\n", " ")}
+    for k in ALLOWED.get(t, []):
+        v = scene.get(k)
+        if v in (None, "", [], 0) and k not in ("value", "percent"):
+            continue
+        if k in ("value", "percent") and v is None:
+            continue
+        keep[k] = v
+    if t in ("points", "flow"):
+        items = [str(i) for i in keep.get("items", [])]
+        if len(items) == 1 and "\n" in items[0]:  # a bullet list crammed into one string
+            items = [l.strip(" -*•") for l in items[0].splitlines() if l.strip(" -*•")]
+        items = items[:5]
+        if len(items) < 2:  # a list of one is just a statement
+            keep["type"] = "statement"
+            keep["text"] = lines_of(items[0] if items else keep["say"])
+            keep.pop("items", None)
+        else:
+            keep["items"] = items
+    if keep["type"] == "statement":
+        text = [l.strip() for x in keep.get("text", []) for l in str(x).splitlines() if l.strip()][:3]
+        keep["text"] = text or lines_of(keep["say"])
+    if keep["type"] == "hook" and not keep.get("title"):
+        keep["title"] = lines_of(title or keep["say"], n=2, size=3)
+    return keep
+
+
+def run(cmd):
+    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("topic")
+    ap.add_argument("--facts", help="the facts, as plain sentences")
+    ap.add_argument("--facts-file")
+    ap.add_argument("--yes", action="store_true", help="accept model-drafted facts without asking")
+    ap.add_argument("--model", default=os.environ.get("AUTO_MAKE_MODEL", "qwen2.5:7b"))
+    ap.add_argument("--host")
+    ap.add_argument("--slug")
+    ap.add_argument("--check-only", action="store_true")
+    a = ap.parse_args()
+
+    host = pick_host(a.host)
+    print(f"Ollama at {host}, model {a.model}")
+
+    text = a.facts or (open(a.facts_file, encoding="utf-8").read() if a.facts_file else "")
+    if text.strip():
+        facts = [f.strip() for f in re.split(r"(?<=[.!?])\s+|\n+", text) if len(f.split()) >= 3]
+    else:
+        print("No facts given: asking the model to draft some...")
+        facts = draft_facts(host, a.model, a.topic)
+        print("\nDrafted facts (the video may use ONLY these):")
+        for f in facts:
+            print("  -", f)
+        if not a.yes:
+            if not sys.stdin.isatty():
+                die("re-run with --yes to accept these facts, or pass your own with --facts.")
+            if input("\nAre these all true and OK to use? [y/N] ").strip().lower() != "y":
+                die("stopped. Edit the facts and pass them with --facts \"...\".")
+    if not facts:
+        die("no usable facts.")
+
+    skip = {"make", "short", "video", "about", "using", "with", "that", "linux", "commands", "command", "create", "how"}
+    words = [w for w in re.findall(r"[a-z]{4,}", a.topic.lower()) if w not in skip]
+    r = run([sys.executable, "tools/new_short.py", a.slug or (words[0] if words else "short")])
+    m = re.search(r"created (\S+)/spec\.json", r.stdout)
+    if not m:
+        die(f"could not create the short folder:\n{r.stdout}{r.stderr}")
+    short = m.group(1)
+    spec_path = os.path.join(ROOT, short, "spec.json")
+
+    messages = [{"role": "user", "content":
+        f"Make a vertical short video about: {a.topic}\n\nFACTS (the ONLY things the video may say):\n"
+        + "\n".join(f"- {f}" for f in facts)
+        + "\n\nReturn the video spec as JSON. 4 to 6 scenes. Scene 1 must be type \"hook\". Every scene needs "
+          "\"say\" (what the narrator says: ONE or TWO short sentences, at most 25 words, numbers written as words, using only the facts; no opinions like 'powerful' or 'essential') and "
+          "\"source\" (3+ words copied word for word from ONE fact). Do not add any claim that is not in the facts. "
+          "Fill only the fields that belong to the scene's type. A hook MUST have \"title\" (1-2 short lines). "
+          "A statement MUST have \"text\". \"say\" is a spoken sentence, never a list.\n\n"
+          + format_rules() + example()}]
+
+    for attempt in range(1, 5):
+        print(f"\nAttempt {attempt}: asking the model for the spec...")
+        raw = chat(host, a.model, messages, SCHEMA)
+        try:
+            spec = json.loads(raw)
+            spec["scenes"] = [clean(s, spec.get("title", "")) for s in spec["scenes"]]
+        except (ValueError, KeyError, TypeError) as e:
+            messages += [{"role": "assistant", "content": raw},
+                         {"role": "user", "content": f"That was not usable ({e}). Return the full JSON again."}]
+            continue
+        spec["facts"] = facts  # always the user's facts, never the model's
+        with open(spec_path, "w", encoding="utf-8") as f:
+            json.dump(spec, f, indent=2, ensure_ascii=False)
+        r = run([sys.executable, "tools/build_spec.py", short, "--check"])
+        out = (r.stdout + r.stderr).strip()
+        print(out)
+        if r.returncode == 0:
+            break
+        messages += [{"role": "assistant", "content": raw},
+                     {"role": "user", "content": f"The check failed: {out}\nFix exactly that and return the full JSON again."}]
+    else:
+        die(f"the model could not produce a valid spec in 4 tries. Last spec is at {short}/spec.json")
+
+    print(f"\nSpec OK: {short}/spec.json")
+    for s in spec["scenes"]:
+        print(f"  [{s['type']}] {s['say']}")
+    if a.check_only:
+        return
+    print("\nBuilding the video (voice, frames, render)...")
+    sys.exit(subprocess.run([sys.executable, "tools/offline_make.py", short], cwd=ROOT).returncode)
+
+
+if __name__ == "__main__":
+    main()

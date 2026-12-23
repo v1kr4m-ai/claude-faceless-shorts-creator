@@ -1,0 +1,127 @@
+{
+  "title": "SSH Tunneling",
+  "mood": "chill",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "SSH tunneling: Secure connections made easy.",
+      "source": "The ssh -L option forwards a port on your local machine through the SSH server to another host.",
+      "icon": "Shield",
+      "title": [
+        "SSH Tunneling"
+      ]
+    },
+    {
+      "type": "diagram",
+      "say": "Local machine connects to SSH server, then to remote host.",
+      "source": "The ssh -L option forwards a port on your local machine through the SSH server to another host.",
+      "nodes": [
+        {
+          "icon": "Laptop",
+          "label": "Local"
+        },
+        {
+          "icon": "Server",
+          "label": "SSH server"
+        },
+        {
+          "icon": "Database",
+          "label": "Remote"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": "tunnel",
+          "tunnel": true
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "tunnel",
+          "tunnel": true
+        }
+      ]
+    },
+    {
+      "type": "terminal",
+      "say": "ssh -L 1080:remotehost:22 me@sshserver",
+      "source": "The ssh -L option forwards a port on your local machine through the SSH server to another host.",
+      "lines": [
+        {
+          "text": "ssh -L 1080:remotehost:22 me@sshserver",
+          "kind": "cmd"
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "say": "SSH tunneling in action.",
+      "source": "The -N flag runs no remote command, so the connection only carries the tunnel.",
+      "nodes": [
+        {
+          "icon": "Laptop",
+          "label": "Local"
+        },
+        {
+          "icon": "Server",
+          "label": "SSH server"
+        },
+        {
+          "icon": "Database",
+          "label": "Remote"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": "tunnel",
+          "tunnel": true
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "tunnel",
+          "tunnel": true
+        }
+      ]
+    },
+    {
+      "type": "cycle",
+      "say": "SSH tunneling in action.",
+      "source": "The -N flag runs no remote command, so the connection only carries the tunnel.",
+      "nodes": [
+        {
+          "icon": "Laptop",
+          "label": "Local"
+        },
+        {
+          "icon": "Server",
+          "label": "SSH server"
+        },
+        {
+          "icon": "Database",
+          "label": "Remote"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "No remote command, just secure tunneling.",
+      "source": "The -N flag runs no remote command, so the connection only carries the tunnel.",
+      "text": [
+        "No remote command,",
+        "just secure tunneling."
+      ]
+    }
+  ],
+  "facts": [
+    "The ssh -L option forwards a port on your local machine through the SSH server to another host.",
+    "The ssh -R option opens a port on the remote server and forwards it back to your machine.",
+    "The ssh -D option starts a SOCKS proxy on a local port.",
+    "The -N flag runs no remote command, so the connection only carries the tunnel.",
+    "The -f flag sends ssh to the background after login."
+  ]
+}

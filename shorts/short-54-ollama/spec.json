@@ -1,0 +1,110 @@
+{
+  "title": "Ollama Sync Easy Peasy",
+  "mood": "shaadi",
+  "facts": [
+    "The quick one‑liner downloads a sync utility, runs it with your paths, then deletes the executable automatically.",
+    "On Windows PowerShell you must run as Administrator and edit --ollama-dir to match your Ollama models folder.",
+    "For macOS Apple Silicon use curl to fetch the latest darwin‑arm64 binary, make it executable, then run it.",
+    "Linux users download the linux‑amd64 release with curl, chmod +x, and execute the tool directly.",
+    "You can also keep the binary on disk for manual re‑syncing by specifying --hardlinks and your custom paths each time.",
+    "If you delete a model in Ollama, run lmsync.exe cleanup to remove ghost shortcuts from LM Studio.",
+    "The final takeaway: use the reverse flag to let LM Studio register new .gguf models instantly into Ollama."
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "The quick one‑liner downloads a sync utility, runs it with your paths, then deletes the executable automatically.",
+      "source": "The quick one‑liner downloads a sync utility, runs it with your paths, then deletes the executable automatically",
+      "title": [
+        "Ollama Sync",
+        "Easy Peasy"
+      ],
+      "icon": "Terminal"
+    },
+    {
+      "type": "terminal",
+      "say": "On Windows PowerShell you must run as Administrator and edit --ollama-dir to match your Ollama models folder.",
+      "source": "On Windows PowerShell you must run as Administrator and edit --ollama-dir to match your Ollama models folder",
+      "lines": [
+        {
+          "text": "PS C:\\> lmsync.exe --ollama-dir=C:\\Users\\YourName\\OllamaModels",
+          "kind": "cmd"
+        }
+      ],
+      "label": "PowerShell",
+      "kicker": "run as administrator"
+    },
+    {
+      "type": "statement",
+      "say": "For macOS Apple Silicon use curl to fetch the latest darwin‑arm64 binary, make it executable, then run it.",
+      "source": "For macOS Apple Silicon use curl to fetch the latest darwin‑arm64 binary, make it executable, then run it",
+      "text": [
+        "For macOS Apple",
+        "Silicon use curl",
+        "to fetch the"
+      ]
+    },
+    {
+      "type": "terminal",
+      "say": "Linux users download the linux‑amd64 release with curl, chmod +x, and execute the tool directly.",
+      "source": "Linux users download the linux‑amd64 release with curl, chmod +x, and execute the tool directly",
+      "lines": [
+        {
+          "text": "curl https://example.com/lmsync-linux-amd64 -o lmsync",
+          "kind": "cmd"
+        },
+        {
+          "text": "chmod +x lmsync",
+          "kind": "cmd"
+        },
+        {
+          "text": "./lmsync",
+          "kind": "cmd"
+        }
+      ],
+      "label": "Download",
+      "kicker": "execute"
+    },
+    {
+      "type": "diagram",
+      "say": "You can also keep the binary on disk for manual re‑syncing by specifying --hardlinks and your custom paths each time.",
+      "source": "You can also keep the binary on disk for manual re‑syncing by specifying --hardlinks and your custom paths each time",
+      "nodes": [
+        {
+          "icon": "Cloud",
+          "label": "Binary"
+        },
+        {
+          "icon": "Droplet",
+          "label": "Disk"
+        },
+        {
+          "icon": "Settings",
+          "label": "Custom Paths"
+        }
+      ],
+      "kicker": "manual sync"
+    },
+    {
+      "type": "terminal",
+      "say": "If you delete a model in Ollama, run lmsync.exe cleanup to remove ghost shortcuts from LM Studio.",
+      "source": "If you delete a model in Ollama, run lmsync.exe cleanup to remove ghost shortcuts from LM Studio",
+      "lines": [
+        {
+          "text": "lmsync.exe cleanup",
+          "kind": "cmd"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "The final takeaway: use the reverse flag to let LM Studio register new .gguf models instantly into Ollama.",
+      "source": "The final takeaway: use the reverse flag to let LM Studio register new .gguf models instantly into Ollama",
+      "text": [
+        "The final takeaway:",
+        "use the reverse",
+        "flag to let"
+      ]
+    }
+  ]
+}

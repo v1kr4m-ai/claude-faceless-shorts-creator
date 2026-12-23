@@ -1,0 +1,77 @@
+{
+  "title": "Create a Bot Chat & Code",
+  "mood": "chill",
+  "facts": [
+    "You can use Python to create a telegram bot.",
+    "You need to register a bot on the Telegram website to get a token.",
+    "You can use the Python-telegram-bot library to simplify bot creation.",
+    "Telegram bots can interact with users through text messages.",
+    "Bots can be made to perform various tasks based on user commands."
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "You can use Python to create a telegram bot.",
+      "source": "You can use Python to create a telegram bot",
+      "title": [
+        "Create a Bot",
+        "Chat & Code"
+      ],
+      "icon": "Terminal"
+    },
+    {
+      "type": "diagram",
+      "say": "You need to register a bot on the Telegram website to get a token.",
+      "source": "You need to register a bot on the Telegram website to get a token",
+      "nodes": [
+        {
+          "icon": "Server",
+          "label": "Bot"
+        },
+        {
+          "icon": "Database",
+          "label": "Token"
+        }
+      ],
+      "kicker": "on Telegram",
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": "Register",
+          "tunnel": true
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "You can use the Python-telegram-bot library to simplify bot creation.",
+      "source": "You can use the Python-telegram-bot library to simplify bot creation",
+      "text": [
+        "You can use",
+        "the Python-telegram-bot library",
+        "to simplify bot"
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "Telegram bots can interact with users through text messages.",
+      "source": "Telegram bots can interact with users through text messages",
+      "text": [
+        "Telegram bots can",
+        "interact with users",
+        "through text messages."
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "Bots can be made to perform various tasks based on user commands.",
+      "source": "Bots can be made to perform various tasks based on user commands",
+      "text": [
+        "Bots can be",
+        "made to perform",
+        "various tasks based"
+      ]
+    }
+  ]
+}

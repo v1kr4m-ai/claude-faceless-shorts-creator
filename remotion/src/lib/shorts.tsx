@@ -69,7 +69,9 @@ export const Captions: React.FC<{
   accent?: string;
   maxWords?: number;
   plate?: boolean; // dark pill behind the words — for compositions with light scenes
-}> = ({ lines, y = 1280, size = 58, accent = '#f5d76e', maxWords = 4, plate = false }) => {
+  font?: string; // optional caption font (default Space Grotesk)
+  upper?: boolean; // default true
+}> = ({ lines, y = 1280, size = 58, accent = '#f5d76e', maxWords = 4, plate = false, font, upper = true }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -116,11 +118,11 @@ export const Captions: React.FC<{
           <span
             key={i}
             style={{
-              fontFamily: FONT_DISPLAY,
+              fontFamily: font ?? FONT_DISPLAY,
               fontWeight: 700,
               fontSize: size,
               lineHeight: 1.15,
-              textTransform: 'uppercase',
+              textTransform: upper ? 'uppercase' : 'none',
               letterSpacing: 0.5,
               color: isActive ? accent : '#ffffff',
               opacity: 0.3 + 0.7 * started,

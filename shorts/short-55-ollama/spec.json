@@ -1,0 +1,99 @@
+{
+  "title": "Sync Models Instantly",
+  "mood": "shaadi",
+  "facts": [
+    "Discover how Ollama models can instantly sync with LM Studio using a single PowerShell command.",
+    "Run the one-liner in an elevated PowerShell window to download, execute, and delete lmsync.exe automatically.",
+    "If your models live outside F:\\Ollama\\Models, replace --ollama-dir=\"F:\\Ollama\\Models\" with your path.",
+    "On macOS or Linux, curl the latest release URL, extract the binary, and run it with chmod +x.",
+    "The tool supports custom LM Studio paths via --lmstudio-dir=\"YOUR_PATH\" to link local models.",
+    "Use the cleanup subcommand to remove ghost shortcuts left after deleting models with ollama rm.",
+    "With these commands, maintain a clean, synchronized model library between Ollama and LM Studio effortlessly."
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Discover how Ollama models can instantly sync with LM Studio using a single PowerShell command.",
+      "source": "Discover how Ollama models can instantly sync with LM Studio using a single PowerShell command",
+      "title": [
+        "Sync Models",
+        "Instantly"
+      ],
+      "icon": "Terminal"
+    },
+    {
+      "type": "statement",
+      "say": "Run the one-liner in an elevated PowerShell window to download, execute, and delete lmsync.exe automatically.",
+      "source": "Run the one-liner in an elevated PowerShell window to download, execute, and delete lmsync.exe automatically",
+      "text": [
+        "Run the one-liner",
+        "in an elevated",
+        "PowerShell window to"
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "If your models live outside F:\\Ollama\\Models, replace --ollama-dir=\"F:\\Ollama\\Models\" with your path.",
+      "source": "If your models live outside F:\\Ollama\\Models, replace --ollama-dir=\"F:\\Ollama\\Models\" with your path",
+      "text": [
+        "If your models",
+        "live outside F:\\Ollama\\Models,",
+        "replace --ollama-dir=\"F:\\Ollama\\Models\" with"
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "On macOS or Linux, curl the latest release URL, extract the binary, and run it with chmod +x.",
+      "source": "On macOS or Linux, curl the latest release URL, extract the binary, and run it with chmod +x",
+      "text": [
+        "On macOS or",
+        "Linux, curl the",
+        "latest release URL,"
+      ]
+    },
+    {
+      "type": "diagram",
+      "say": "The tool supports custom LM Studio paths via --lmstudio-dir=\"YOUR_PATH\" to link local models.",
+      "source": "The tool supports custom LM Studio paths via --lmstudio-dir=\"YOUR_PATH\" to link local models",
+      "nodes": [
+        {
+          "icon": "Server",
+          "label": "Ollama"
+        },
+        {
+          "icon": "Database",
+          "label": "LM Studio"
+        }
+      ],
+      "kicker": "link models",
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": "via",
+          "tunnel": true
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "Use the cleanup subcommand to remove ghost shortcuts left after deleting models with ollama rm.",
+      "source": "Use the cleanup subcommand to remove ghost shortcuts left after deleting models with ollama rm",
+      "text": [
+        "Use the cleanup",
+        "subcommand to remove",
+        "ghost shortcuts left"
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "With these commands, maintain a clean, synchronized model library between Ollama and LM Studio effortlessly.",
+      "source": "With these commands, maintain a clean, synchronized model library between Ollama and LM Studio effortlessly",
+      "text": [
+        "With these commands,",
+        "maintain a clean,",
+        "synchronized model library"
+      ]
+    }
+  ]
+}

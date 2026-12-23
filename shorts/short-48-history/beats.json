@@ -1,0 +1,339 @@
+{
+  "id": "short-48-history",
+  "title": "Keyboards Through Time QWERTY's Journey",
+  "composition": "Short48History",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 27
+  },
+  "voiceStatus": "piper:en_US-ryan-medium",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "Keyboards were first used in mechanical calculators in the late 19th century.",
+      "start": 0.4,
+      "end": 4.41,
+      "words": [
+        {
+          "w": "Keyboards",
+          "start": 0.4,
+          "end": 0.78
+        },
+        {
+          "w": "were",
+          "start": 0.78,
+          "end": 0.94
+        },
+        {
+          "w": "first",
+          "start": 0.94,
+          "end": 1.22
+        },
+        {
+          "w": "used",
+          "start": 1.22,
+          "end": 1.6
+        },
+        {
+          "w": "in",
+          "start": 1.6,
+          "end": 1.78
+        },
+        {
+          "w": "mechanical",
+          "start": 1.78,
+          "end": 2.2
+        },
+        {
+          "w": "calculators",
+          "start": 2.2,
+          "end": 2.92
+        },
+        {
+          "w": "in",
+          "start": 2.92,
+          "end": 3.06
+        },
+        {
+          "w": "the",
+          "start": 3.06,
+          "end": 3.16
+        },
+        {
+          "w": "late",
+          "start": 3.16,
+          "end": 3.32
+        },
+        {
+          "w": "19th",
+          "start": 3.32,
+          "end": 3.92
+        },
+        {
+          "w": "century.",
+          "start": 3.92,
+          "end": 4.26
+        }
+      ]
+    },
+    {
+      "beat": "diagram",
+      "text": "The typewriter keyboard, designed by Christopher Sholes, was introduced in 1873.",
+      "start": 5.55,
+      "end": 10.26,
+      "words": [
+        {
+          "w": "The",
+          "start": 5.55,
+          "end": 5.74
+        },
+        {
+          "w": "typewriter",
+          "start": 5.74,
+          "end": 6.373
+        },
+        {
+          "w": "keyboard,",
+          "start": 6.373,
+          "end": 6.942
+        },
+        {
+          "w": "designed",
+          "start": 6.942,
+          "end": 7.449
+        },
+        {
+          "w": "by",
+          "start": 7.449,
+          "end": 7.576
+        },
+        {
+          "w": "Christopher",
+          "start": 7.576,
+          "end": 8.271
+        },
+        {
+          "w": "Sholes,",
+          "start": 8.271,
+          "end": 8.714
+        },
+        {
+          "w": "was",
+          "start": 8.714,
+          "end": 8.905
+        },
+        {
+          "w": "introduced",
+          "start": 8.905,
+          "end": 9.538
+        },
+        {
+          "w": "in",
+          "start": 9.538,
+          "end": 9.664
+        },
+        {
+          "w": "1873.",
+          "start": 9.664,
+          "end": 9.981
+        }
+      ]
+    },
+    {
+      "beat": "trend",
+      "text": "QWERTY keyboard layouts became standard in the early 20th century.",
+      "start": 10.3,
+      "end": 13.97,
+      "words": [
+        {
+          "w": "QWERTY",
+          "start": 10.3,
+          "end": 10.668
+        },
+        {
+          "w": "keyboard",
+          "start": 10.668,
+          "end": 11.16
+        },
+        {
+          "w": "layouts",
+          "start": 11.16,
+          "end": 11.589
+        },
+        {
+          "w": "became",
+          "start": 11.589,
+          "end": 11.958
+        },
+        {
+          "w": "standard",
+          "start": 11.958,
+          "end": 12.449
+        },
+        {
+          "w": "in",
+          "start": 12.449,
+          "end": 12.572
+        },
+        {
+          "w": "the",
+          "start": 12.572,
+          "end": 12.756
+        },
+        {
+          "w": "early",
+          "start": 12.756,
+          "end": 13.063
+        },
+        {
+          "w": "20th",
+          "start": 13.063,
+          "end": 13.309
+        },
+        {
+          "w": "century.",
+          "start": 13.309,
+          "end": 13.8
+        }
+      ]
+    },
+    {
+      "beat": "statement",
+      "text": "Keyboards began to include numeric pads in the 1970s with the rise of computers.",
+      "start": 14.65,
+      "end": 19.72,
+      "words": [
+        {
+          "w": "Keyboards",
+          "start": 14.65,
+          "end": 15.03
+        },
+        {
+          "w": "began",
+          "start": 15.03,
+          "end": 15.47
+        },
+        {
+          "w": "to",
+          "start": 15.47,
+          "end": 15.69
+        },
+        {
+          "w": "include",
+          "start": 15.69,
+          "end": 16.01
+        },
+        {
+          "w": "numeric",
+          "start": 16.01,
+          "end": 16.53
+        },
+        {
+          "w": "pads",
+          "start": 16.53,
+          "end": 16.85
+        },
+        {
+          "w": "in",
+          "start": 16.85,
+          "end": 17.07
+        },
+        {
+          "w": "the",
+          "start": 17.07,
+          "end": 17.17
+        },
+        {
+          "w": "1970s",
+          "start": 17.17,
+          "end": 18.35
+        },
+        {
+          "w": "with",
+          "start": 18.35,
+          "end": 18.49
+        },
+        {
+          "w": "the",
+          "start": 18.49,
+          "end": 18.61
+        },
+        {
+          "w": "rise",
+          "start": 18.61,
+          "end": 18.85
+        },
+        {
+          "w": "of",
+          "start": 18.85,
+          "end": 19.09
+        },
+        {
+          "w": "computers.",
+          "start": 19.09,
+          "end": 19.47
+        }
+      ]
+    },
+    {
+      "beat": "terminal",
+      "text": "The first laptop computers featured built-in keyboards in the 1980s.",
+      "start": 20.6,
+      "end": 24.87,
+      "words": [
+        {
+          "w": "The",
+          "start": 20.6,
+          "end": 20.816
+        },
+        {
+          "w": "first",
+          "start": 20.816,
+          "end": 21.175
+        },
+        {
+          "w": "laptop",
+          "start": 21.175,
+          "end": 21.606
+        },
+        {
+          "w": "computers",
+          "start": 21.606,
+          "end": 22.253
+        },
+        {
+          "w": "featured",
+          "start": 22.253,
+          "end": 22.828
+        },
+        {
+          "w": "built-in",
+          "start": 22.828,
+          "end": 23.403
+        },
+        {
+          "w": "keyboards",
+          "start": 23.403,
+          "end": 24.049
+        },
+        {
+          "w": "in",
+          "start": 24.049,
+          "end": 24.193
+        },
+        {
+          "w": "the",
+          "start": 24.193,
+          "end": 24.409
+        },
+        {
+          "w": "1980s.",
+          "start": 24.409,
+          "end": 24.84
+        }
+      ]
+    }
+  ]
+}

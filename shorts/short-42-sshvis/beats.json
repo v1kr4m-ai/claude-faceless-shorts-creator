@@ -1,0 +1,409 @@
+{
+  "id": "short-42-sshvis",
+  "title": "SSH Tunneling",
+  "composition": "Short42Sshvis",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 33
+  },
+  "voiceStatus": "piper:en_US-ryan-medium",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "The connection only carries the tunnel.",
+      "start": 0.4,
+      "end": 2.24,
+      "words": [
+        {
+          "w": "The",
+          "start": 0.4,
+          "end": 0.46
+        },
+        {
+          "w": "connection",
+          "start": 0.46,
+          "end": 0.82
+        },
+        {
+          "w": "only",
+          "start": 0.82,
+          "end": 1.16
+        },
+        {
+          "w": "carries",
+          "start": 1.16,
+          "end": 1.58
+        },
+        {
+          "w": "the",
+          "start": 1.58,
+          "end": 1.8
+        },
+        {
+          "w": "tunnel.",
+          "start": 1.8,
+          "end": 2.1
+        }
+      ]
+    },
+    {
+      "beat": "diagram",
+      "text": "The ssh -L option forwards a port on your local machine through the SSH server to another host.",
+      "start": 3.15,
+      "end": 8.29,
+      "words": [
+        {
+          "w": "The",
+          "start": 3.15,
+          "end": 3.341
+        },
+        {
+          "w": "ssh",
+          "start": 3.341,
+          "end": 3.532
+        },
+        {
+          "w": "-L",
+          "start": 3.532,
+          "end": 3.659
+        },
+        {
+          "w": "option",
+          "start": 3.659,
+          "end": 4.04
+        },
+        {
+          "w": "forwards",
+          "start": 4.04,
+          "end": 4.549
+        },
+        {
+          "w": "a",
+          "start": 4.549,
+          "end": 4.613
+        },
+        {
+          "w": "port",
+          "start": 4.613,
+          "end": 4.867
+        },
+        {
+          "w": "on",
+          "start": 4.867,
+          "end": 4.994
+        },
+        {
+          "w": "your",
+          "start": 4.994,
+          "end": 5.248
+        },
+        {
+          "w": "local",
+          "start": 5.248,
+          "end": 5.566
+        },
+        {
+          "w": "machine",
+          "start": 5.566,
+          "end": 6.012
+        },
+        {
+          "w": "through",
+          "start": 6.012,
+          "end": 6.457
+        },
+        {
+          "w": "the",
+          "start": 6.457,
+          "end": 6.647
+        },
+        {
+          "w": "SSH",
+          "start": 6.647,
+          "end": 6.838
+        },
+        {
+          "w": "server",
+          "start": 6.838,
+          "end": 7.22
+        },
+        {
+          "w": "to",
+          "start": 7.22,
+          "end": 7.347
+        },
+        {
+          "w": "another",
+          "start": 7.347,
+          "end": 7.792
+        },
+        {
+          "w": "host.",
+          "start": 7.792,
+          "end": 8.11
+        }
+      ]
+    },
+    {
+      "beat": "diagram",
+      "text": "The ssh -R option opens a port on the remote server and forwards it back to your machine.",
+      "start": 10.7,
+      "end": 15.3,
+      "words": [
+        {
+          "w": "The",
+          "start": 10.7,
+          "end": 10.883
+        },
+        {
+          "w": "ssh",
+          "start": 10.883,
+          "end": 11.067
+        },
+        {
+          "w": "-R",
+          "start": 11.067,
+          "end": 11.189
+        },
+        {
+          "w": "option",
+          "start": 11.189,
+          "end": 11.556
+        },
+        {
+          "w": "opens",
+          "start": 11.556,
+          "end": 11.861
+        },
+        {
+          "w": "a",
+          "start": 11.861,
+          "end": 11.922
+        },
+        {
+          "w": "port",
+          "start": 11.922,
+          "end": 12.167
+        },
+        {
+          "w": "on",
+          "start": 12.167,
+          "end": 12.289
+        },
+        {
+          "w": "the",
+          "start": 12.289,
+          "end": 12.472
+        },
+        {
+          "w": "remote",
+          "start": 12.472,
+          "end": 12.839
+        },
+        {
+          "w": "server",
+          "start": 12.839,
+          "end": 13.206
+        },
+        {
+          "w": "and",
+          "start": 13.206,
+          "end": 13.389
+        },
+        {
+          "w": "forwards",
+          "start": 13.389,
+          "end": 13.878
+        },
+        {
+          "w": "it",
+          "start": 13.878,
+          "end": 14.0
+        },
+        {
+          "w": "back",
+          "start": 14.0,
+          "end": 14.244
+        },
+        {
+          "w": "to",
+          "start": 14.244,
+          "end": 14.367
+        },
+        {
+          "w": "your",
+          "start": 14.367,
+          "end": 14.611
+        },
+        {
+          "w": "machine.",
+          "start": 14.611,
+          "end": 15.1
+        }
+      ]
+    },
+    {
+      "beat": "terminal",
+      "text": "The ssh -D option starts a SOCKS proxy on a local port.",
+      "start": 18.25,
+      "end": 21.87,
+      "words": [
+        {
+          "w": "The",
+          "start": 18.25,
+          "end": 18.486
+        },
+        {
+          "w": "ssh",
+          "start": 18.486,
+          "end": 18.722
+        },
+        {
+          "w": "-D",
+          "start": 18.722,
+          "end": 18.879
+        },
+        {
+          "w": "option",
+          "start": 18.879,
+          "end": 19.351
+        },
+        {
+          "w": "starts",
+          "start": 19.351,
+          "end": 19.823
+        },
+        {
+          "w": "a",
+          "start": 19.823,
+          "end": 19.901
+        },
+        {
+          "w": "SOCKS",
+          "start": 19.901,
+          "end": 20.295
+        },
+        {
+          "w": "proxy",
+          "start": 20.295,
+          "end": 20.688
+        },
+        {
+          "w": "on",
+          "start": 20.688,
+          "end": 20.845
+        },
+        {
+          "w": "a",
+          "start": 20.845,
+          "end": 20.924
+        },
+        {
+          "w": "local",
+          "start": 20.924,
+          "end": 21.317
+        },
+        {
+          "w": "port.",
+          "start": 21.317,
+          "end": 21.71
+        }
+      ]
+    },
+    {
+      "beat": "steps",
+      "text": "The -N flag runs no remote command. The -f flag sends ssh to the background after login.",
+      "start": 23.4,
+      "end": 28.76,
+      "words": [
+        {
+          "w": "The",
+          "start": 23.4,
+          "end": 23.614
+        },
+        {
+          "w": "-N",
+          "start": 23.614,
+          "end": 23.757
+        },
+        {
+          "w": "flag",
+          "start": 23.757,
+          "end": 24.042
+        },
+        {
+          "w": "runs",
+          "start": 24.042,
+          "end": 24.328
+        },
+        {
+          "w": "no",
+          "start": 24.328,
+          "end": 24.471
+        },
+        {
+          "w": "remote",
+          "start": 24.471,
+          "end": 24.899
+        },
+        {
+          "w": "command.",
+          "start": 24.899,
+          "end": 25.47
+        },
+        {
+          "w": "The",
+          "start": 25.47,
+          "end": 25.684
+        },
+        {
+          "w": "-f",
+          "start": 25.684,
+          "end": 25.827
+        },
+        {
+          "w": "flag",
+          "start": 25.827,
+          "end": 26.113
+        },
+        {
+          "w": "sends",
+          "start": 26.113,
+          "end": 26.47
+        },
+        {
+          "w": "ssh",
+          "start": 26.47,
+          "end": 26.684
+        },
+        {
+          "w": "to",
+          "start": 26.684,
+          "end": 26.827
+        },
+        {
+          "w": "the",
+          "start": 26.827,
+          "end": 27.041
+        },
+        {
+          "w": "background",
+          "start": 27.041,
+          "end": 27.755
+        },
+        {
+          "w": "after",
+          "start": 27.755,
+          "end": 28.112
+        },
+        {
+          "w": "login.",
+          "start": 28.112,
+          "end": 28.54
+        }
+      ]
+    }
+  ]
+}

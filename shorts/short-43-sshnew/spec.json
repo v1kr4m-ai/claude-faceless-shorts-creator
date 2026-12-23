@@ -1,0 +1,120 @@
+{
+  "title": "SSH Tunneling",
+  "mood": "chill",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "SSH tunneling connects your local and remote machines.",
+      "source": "The ssh -L option forwards a port on your local machine through the SSH server to another host.",
+      "icon": "Sparkles",
+      "title": [
+        "SSH Tunneling"
+      ]
+    },
+    {
+      "type": "diagram",
+      "say": "Local machine connects to SSH server and then to another host.",
+      "source": "The ssh -L option forwards a port on your local machine through the SSH server to another host.",
+      "nodes": [
+        {
+          "icon": "Laptop",
+          "label": "Local"
+        },
+        {
+          "icon": "Server",
+          "label": "SSH server"
+        },
+        {
+          "icon": "Laptop",
+          "label": "Remote"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": "tunnel",
+          "tunnel": true
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "tunnel",
+          "tunnel": true
+        }
+      ]
+    },
+    {
+      "type": "terminal",
+      "say": "ssh -L 1080:localhost:80 me@ssh_server",
+      "source": "The ssh -L option forwards a port on your local machine through the SSH server to another host.",
+      "lines": [
+        {
+          "text": "ssh -L 1080:localhost:80 me@ssh_server",
+          "kind": "cmd"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "SSH -R opens a port on the remote server and forwards it back to your machine.",
+      "source": "The ssh -R option opens a port on the remote server and forwards it back to your machine.",
+      "text": [
+        "SSH -R opens",
+        "a port on",
+        "the remote server"
+      ]
+    },
+    {
+      "type": "diagram",
+      "say": "Remote machine connects to SSH server and then to your local machine.",
+      "source": "The ssh -R option opens a port on the remote server and forwards it back to your machine.",
+      "nodes": [
+        {
+          "icon": "Laptop",
+          "label": "Local"
+        },
+        {
+          "icon": "Server",
+          "label": "SSH server"
+        },
+        {
+          "icon": "Laptop",
+          "label": "Remote"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": "tunnel",
+          "tunnel": true
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "tunnel",
+          "tunnel": true
+        }
+      ]
+    },
+    {
+      "type": "terminal",
+      "say": "ssh -R 1080:localhost:80 me@ssh_server",
+      "source": "The ssh -R option opens a port on the remote server and forwards it back to your machine.",
+      "lines": [
+        {
+          "text": "ssh -R 1080:localhost:80 me@ssh_server",
+          "kind": "cmd"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    "The ssh -L option forwards a port on your local machine through the SSH server to another host.",
+    "The ssh -R option opens a port on the remote server and forwards it back to your machine.",
+    "The ssh -D option starts a SOCKS proxy on a local port.",
+    "The -N flag runs no remote command, so the connection only carries the tunnel.",
+    "The -f flag sends ssh to the background after login."
+  ]
+}

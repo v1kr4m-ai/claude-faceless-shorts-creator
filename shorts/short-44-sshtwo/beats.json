@@ -1,0 +1,232 @@
+{
+  "id": "short-44-sshtwo",
+  "title": "SSH Tunneling",
+  "composition": "Short44Sshtwo",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 19
+  },
+  "voiceStatus": "piper:en_US-ryan-medium",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "SSH tunneling: Secure connections made easy.",
+      "start": 0.4,
+      "end": 3.11,
+      "words": [
+        {
+          "w": "SSH",
+          "start": 0.4,
+          "end": 0.955
+        },
+        {
+          "w": "tunneling:",
+          "start": 0.955,
+          "end": 1.434
+        },
+        {
+          "w": "Secure",
+          "start": 1.568,
+          "end": 1.797
+        },
+        {
+          "w": "connections",
+          "start": 1.797,
+          "end": 2.238
+        },
+        {
+          "w": "made",
+          "start": 2.238,
+          "end": 2.601
+        },
+        {
+          "w": "easy.",
+          "start": 2.601,
+          "end": 2.946
+        }
+      ]
+    },
+    {
+      "beat": "diagram",
+      "text": "Local machine connects to SSH server, then to remote host.",
+      "start": 3.15,
+      "end": 6.44,
+      "words": [
+        {
+          "w": "Local",
+          "start": 3.15,
+          "end": 3.35
+        },
+        {
+          "w": "machine",
+          "start": 3.35,
+          "end": 3.65
+        },
+        {
+          "w": "connects",
+          "start": 3.65,
+          "end": 4.07
+        },
+        {
+          "w": "to",
+          "start": 4.07,
+          "end": 4.35
+        },
+        {
+          "w": "SSH",
+          "start": 4.35,
+          "end": 4.85
+        },
+        {
+          "w": "server,",
+          "start": 4.85,
+          "end": 5.19
+        },
+        {
+          "w": "then",
+          "start": 5.47,
+          "end": 5.55
+        },
+        {
+          "w": "to",
+          "start": 5.55,
+          "end": 5.73
+        },
+        {
+          "w": "remote",
+          "start": 5.73,
+          "end": 5.91
+        },
+        {
+          "w": "host.",
+          "start": 5.91,
+          "end": 6.19
+        }
+      ]
+    },
+    {
+      "beat": "terminal",
+      "text": "ssh -L 1080:remotehost:22 me@sshserver",
+      "start": 7.5,
+      "end": 11.14,
+      "words": [
+        {
+          "w": "ssh",
+          "start": 7.5,
+          "end": 7.805
+        },
+        {
+          "w": "-L",
+          "start": 7.805,
+          "end": 8.008
+        },
+        {
+          "w": "1080:remotehost:22",
+          "start": 8.008,
+          "end": 9.835
+        },
+        {
+          "w": "me@sshserver",
+          "start": 9.835,
+          "end": 11.054
+        }
+      ]
+    },
+    {
+      "beat": "diagram",
+      "text": "SSH tunneling in action.",
+      "start": 9.45,
+      "end": 11.07,
+      "words": [
+        {
+          "w": "SSH",
+          "start": 9.45,
+          "end": 10.05
+        },
+        {
+          "w": "tunneling",
+          "start": 10.05,
+          "end": 10.51
+        },
+        {
+          "w": "in",
+          "start": 10.51,
+          "end": 10.61
+        },
+        {
+          "w": "action.",
+          "start": 10.61,
+          "end": 10.93
+        }
+      ]
+    },
+    {
+      "beat": "cycle",
+      "text": "SSH tunneling in action.",
+      "start": 11.4,
+      "end": 13.04,
+      "words": [
+        {
+          "w": "SSH",
+          "start": 11.4,
+          "end": 11.92
+        },
+        {
+          "w": "tunneling",
+          "start": 11.92,
+          "end": 12.44
+        },
+        {
+          "w": "in",
+          "start": 12.44,
+          "end": 12.56
+        },
+        {
+          "w": "action.",
+          "start": 12.56,
+          "end": 12.9
+        }
+      ]
+    },
+    {
+      "beat": "statement",
+      "text": "No remote command, just secure tunneling.",
+      "start": 13.35,
+      "end": 15.64,
+      "words": [
+        {
+          "w": "No",
+          "start": 13.35,
+          "end": 13.53
+        },
+        {
+          "w": "remote",
+          "start": 13.53,
+          "end": 13.87
+        },
+        {
+          "w": "command,",
+          "start": 13.87,
+          "end": 14.33
+        },
+        {
+          "w": "just",
+          "start": 14.59,
+          "end": 14.73
+        },
+        {
+          "w": "secure",
+          "start": 14.73,
+          "end": 15.01
+        },
+        {
+          "w": "tunneling.",
+          "start": 15.01,
+          "end": 15.55
+        }
+      ]
+    }
+  ]
+}

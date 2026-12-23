@@ -1,0 +1,580 @@
+{
+  "id": "short-55-ollama",
+  "title": "Sync Models Instantly",
+  "composition": "Short55Ollama",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 46
+  },
+  "voiceStatus": "piper:en_US-ryan-medium",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "Discover how Ollama models can instantly sync with LM Studio using a single PowerShell command.",
+      "start": 0.4,
+      "end": 5.88,
+      "words": [
+        {
+          "w": "Discover",
+          "start": 0.4,
+          "end": 0.914
+        },
+        {
+          "w": "how",
+          "start": 0.914,
+          "end": 1.106
+        },
+        {
+          "w": "Ollama",
+          "start": 1.106,
+          "end": 1.491
+        },
+        {
+          "w": "models",
+          "start": 1.491,
+          "end": 1.877
+        },
+        {
+          "w": "can",
+          "start": 1.877,
+          "end": 2.069
+        },
+        {
+          "w": "instantly",
+          "start": 2.069,
+          "end": 2.647
+        },
+        {
+          "w": "sync",
+          "start": 2.647,
+          "end": 2.904
+        },
+        {
+          "w": "with",
+          "start": 2.904,
+          "end": 3.16
+        },
+        {
+          "w": "LM",
+          "start": 3.16,
+          "end": 3.289
+        },
+        {
+          "w": "Studio",
+          "start": 3.289,
+          "end": 3.674
+        },
+        {
+          "w": "using",
+          "start": 3.674,
+          "end": 3.995
+        },
+        {
+          "w": "a",
+          "start": 3.995,
+          "end": 4.059
+        },
+        {
+          "w": "single",
+          "start": 4.059,
+          "end": 4.444
+        },
+        {
+          "w": "PowerShell",
+          "start": 4.444,
+          "end": 5.086
+        },
+        {
+          "w": "command.",
+          "start": 5.086,
+          "end": 5.6
+        }
+      ]
+    },
+    {
+      "beat": "statement",
+      "text": "Run the one-liner in an elevated PowerShell window to download, execute, and delete lmsync.exe automatically.",
+      "start": 6.75,
+      "end": 10.32,
+      "words": [
+        {
+          "w": "Run",
+          "start": 6.75,
+          "end": 6.85
+        },
+        {
+          "w": "the",
+          "start": 6.85,
+          "end": 6.951
+        },
+        {
+          "w": "one-liner",
+          "start": 6.951,
+          "end": 7.252
+        },
+        {
+          "w": "in",
+          "start": 7.252,
+          "end": 7.319
+        },
+        {
+          "w": "an",
+          "start": 7.319,
+          "end": 7.386
+        },
+        {
+          "w": "elevated",
+          "start": 7.386,
+          "end": 7.654
+        },
+        {
+          "w": "PowerShell",
+          "start": 7.654,
+          "end": 7.989
+        },
+        {
+          "w": "window",
+          "start": 7.989,
+          "end": 8.189
+        },
+        {
+          "w": "to",
+          "start": 8.189,
+          "end": 8.256
+        },
+        {
+          "w": "download,",
+          "start": 8.256,
+          "end": 8.558
+        },
+        {
+          "w": "execute,",
+          "start": 8.558,
+          "end": 8.825
+        },
+        {
+          "w": "and",
+          "start": 8.825,
+          "end": 8.926
+        },
+        {
+          "w": "delete",
+          "start": 8.926,
+          "end": 9.127
+        },
+        {
+          "w": "lmsync.exe",
+          "start": 9.127,
+          "end": 9.461
+        },
+        {
+          "w": "automatically.",
+          "start": 9.461,
+          "end": 9.93
+        }
+      ]
+    },
+    {
+      "beat": "statement",
+      "text": "If your models live outside F:\\Ollama\\Models, replace --ollama-dir=\"F:\\Ollama\\Models\" with your path.",
+      "start": 13.1,
+      "end": 19.56,
+      "words": [
+        {
+          "w": "If",
+          "start": 13.1,
+          "end": 13.24
+        },
+        {
+          "w": "your",
+          "start": 13.24,
+          "end": 13.519
+        },
+        {
+          "w": "models",
+          "start": 13.519,
+          "end": 13.938
+        },
+        {
+          "w": "live",
+          "start": 13.938,
+          "end": 14.217
+        },
+        {
+          "w": "outside",
+          "start": 14.217,
+          "end": 14.706
+        },
+        {
+          "w": "F:\\Ollama\\Models,",
+          "start": 14.706,
+          "end": 15.893
+        },
+        {
+          "w": "replace",
+          "start": 15.893,
+          "end": 16.382
+        },
+        {
+          "w": "--ollama-dir=\"F:\\Ollama\\Models\"",
+          "start": 16.382,
+          "end": 18.546
+        },
+        {
+          "w": "with",
+          "start": 18.546,
+          "end": 18.825
+        },
+        {
+          "w": "your",
+          "start": 18.825,
+          "end": 19.105
+        },
+        {
+          "w": "path.",
+          "start": 19.105,
+          "end": 19.454
+        }
+      ]
+    },
+    {
+      "beat": "statement",
+      "text": "On macOS or Linux, curl the latest release URL, extract the binary, and run it with chmod +x.",
+      "start": 17.85,
+      "end": 24.95,
+      "words": [
+        {
+          "w": "On",
+          "start": 17.85,
+          "end": 18.031
+        },
+        {
+          "w": "macOS",
+          "start": 18.031,
+          "end": 18.484
+        },
+        {
+          "w": "or",
+          "start": 18.484,
+          "end": 18.665
+        },
+        {
+          "w": "Linux,",
+          "start": 18.665,
+          "end": 19.208
+        },
+        {
+          "w": "curl",
+          "start": 19.208,
+          "end": 19.57
+        },
+        {
+          "w": "the",
+          "start": 19.57,
+          "end": 19.842
+        },
+        {
+          "w": "latest",
+          "start": 19.842,
+          "end": 20.385
+        },
+        {
+          "w": "release",
+          "start": 20.385,
+          "end": 21.018
+        },
+        {
+          "w": "URL,",
+          "start": 21.018,
+          "end": 21.381
+        },
+        {
+          "w": "extract",
+          "start": 21.381,
+          "end": 22.014
+        },
+        {
+          "w": "the",
+          "start": 22.014,
+          "end": 22.286
+        },
+        {
+          "w": "binary,",
+          "start": 22.286,
+          "end": 22.919
+        },
+        {
+          "w": "and",
+          "start": 22.919,
+          "end": 23.191
+        },
+        {
+          "w": "run",
+          "start": 23.191,
+          "end": 23.463
+        },
+        {
+          "w": "it",
+          "start": 23.463,
+          "end": 23.644
+        },
+        {
+          "w": "with",
+          "start": 23.644,
+          "end": 24.006
+        },
+        {
+          "w": "chmod",
+          "start": 24.006,
+          "end": 24.458
+        },
+        {
+          "w": "+x.",
+          "start": 24.458,
+          "end": 24.73
+        }
+      ]
+    },
+    {
+      "beat": "diagram",
+      "text": "The tool supports custom LM Studio paths via --lmstudio-dir=\"YOUR_PATH\" to link local models.",
+      "start": 25.4,
+      "end": 30.91,
+      "words": [
+        {
+          "w": "The",
+          "start": 25.4,
+          "end": 25.596
+        },
+        {
+          "w": "tool",
+          "start": 25.596,
+          "end": 25.857
+        },
+        {
+          "w": "supports",
+          "start": 25.857,
+          "end": 26.379
+        },
+        {
+          "w": "custom",
+          "start": 26.379,
+          "end": 26.771
+        },
+        {
+          "w": "LM",
+          "start": 26.771,
+          "end": 26.902
+        },
+        {
+          "w": "Studio",
+          "start": 26.902,
+          "end": 27.293
+        },
+        {
+          "w": "paths",
+          "start": 27.293,
+          "end": 27.62
+        },
+        {
+          "w": "via",
+          "start": 27.62,
+          "end": 27.815
+        },
+        {
+          "w": "--lmstudio-dir=\"YOUR_PATH\"",
+          "start": 27.815,
+          "end": 29.513
+        },
+        {
+          "w": "to",
+          "start": 29.513,
+          "end": 29.644
+        },
+        {
+          "w": "link",
+          "start": 29.644,
+          "end": 29.905
+        },
+        {
+          "w": "local",
+          "start": 29.905,
+          "end": 30.232
+        },
+        {
+          "w": "models.",
+          "start": 30.232,
+          "end": 30.689
+        }
+      ]
+    },
+    {
+      "beat": "statement",
+      "text": "Use the cleanup subcommand to remove ghost shortcuts left after deleting models with ollama rm.",
+      "start": 30.95,
+      "end": 35.92,
+      "words": [
+        {
+          "w": "Use",
+          "start": 30.95,
+          "end": 31.126
+        },
+        {
+          "w": "the",
+          "start": 31.126,
+          "end": 31.301
+        },
+        {
+          "w": "cleanup",
+          "start": 31.301,
+          "end": 31.711
+        },
+        {
+          "w": "subcommand",
+          "start": 31.711,
+          "end": 32.296
+        },
+        {
+          "w": "to",
+          "start": 32.296,
+          "end": 32.413
+        },
+        {
+          "w": "remove",
+          "start": 32.413,
+          "end": 32.764
+        },
+        {
+          "w": "ghost",
+          "start": 32.764,
+          "end": 33.057
+        },
+        {
+          "w": "shortcuts",
+          "start": 33.057,
+          "end": 33.583
+        },
+        {
+          "w": "left",
+          "start": 33.583,
+          "end": 33.817
+        },
+        {
+          "w": "after",
+          "start": 33.817,
+          "end": 34.11
+        },
+        {
+          "w": "deleting",
+          "start": 34.11,
+          "end": 34.578
+        },
+        {
+          "w": "models",
+          "start": 34.578,
+          "end": 34.929
+        },
+        {
+          "w": "with",
+          "start": 34.929,
+          "end": 35.163
+        },
+        {
+          "w": "ollama",
+          "start": 35.163,
+          "end": 35.514
+        },
+        {
+          "w": "rm.",
+          "start": 35.514,
+          "end": 35.69
+        }
+      ]
+    },
+    {
+      "beat": "statement",
+      "text": "With these commands, maintain a clean, synchronized model library between Ollama and LM Studio effortlessly.",
+      "start": 37.3,
+      "end": 43.76,
+      "words": [
+        {
+          "w": "With",
+          "start": 37.3,
+          "end": 37.4
+        },
+        {
+          "w": "these",
+          "start": 37.4,
+          "end": 37.62
+        },
+        {
+          "w": "commands,",
+          "start": 37.62,
+          "end": 37.96
+        },
+        {
+          "w": "maintain",
+          "start": 38.28,
+          "end": 38.6
+        },
+        {
+          "w": "a",
+          "start": 38.6,
+          "end": 38.8
+        },
+        {
+          "w": "clean,",
+          "start": 38.8,
+          "end": 39.1
+        },
+        {
+          "w": "synchronized",
+          "start": 39.4,
+          "end": 39.98
+        },
+        {
+          "w": "model",
+          "start": 39.98,
+          "end": 40.26
+        },
+        {
+          "w": "library",
+          "start": 40.26,
+          "end": 40.74
+        },
+        {
+          "w": "between",
+          "start": 40.74,
+          "end": 41.16
+        },
+        {
+          "w": "Ollama",
+          "start": 41.16,
+          "end": 41.76
+        },
+        {
+          "w": "and",
+          "start": 41.76,
+          "end": 42.06
+        },
+        {
+          "w": "LM",
+          "start": 42.06,
+          "end": 42.38
+        },
+        {
+          "w": "Studio",
+          "start": 42.38,
+          "end": 42.86
+        },
+        {
+          "w": "effortlessly.",
+          "start": 42.86,
+          "end": 43.6
+        }
+      ]
+    }
+  ]
+}

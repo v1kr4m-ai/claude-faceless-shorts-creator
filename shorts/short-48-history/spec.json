@@ -1,0 +1,105 @@
+{
+  "title": "Keyboards Through Time QWERTY's Journey",
+  "mood": "nostalgia",
+  "facts": [
+    "Keyboards were first used in mechanical calculators in the late 19th century.",
+    "The typewriter keyboard, designed by Christopher Sholes, was introduced in 1873.",
+    "QWERTY keyboard layouts became standard in the early 20th century.",
+    "Keyboards began to include numeric pads in the 1970s with the rise of computers.",
+    "The first laptop computers featured built-in keyboards in the 1980s."
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Keyboards were first used in mechanical calculators in the late 19th century.",
+      "source": "Keyboards were first used in mechanical calculators in the late 19th century",
+      "title": [
+        "Keyboards Through Time",
+        "QWERTY's Journey"
+      ],
+      "icon": "Terminal"
+    },
+    {
+      "type": "diagram",
+      "say": "The typewriter keyboard, designed by Christopher Sholes, was introduced in 1873.",
+      "source": "The typewriter keyboard, designed by Christopher Sholes, was introduced in 1873",
+      "nodes": [
+        {
+          "icon": "Laptop",
+          "label": "Keyboard"
+        },
+        {
+          "icon": "Pen",
+          "label": "Sholes"
+        },
+        {
+          "icon": "Calendar",
+          "label": "1873"
+        }
+      ],
+      "kicker": "introduced",
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": "designed"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "introduced"
+        }
+      ]
+    },
+    {
+      "type": "trend",
+      "say": "QWERTY keyboard layouts became standard in the early 20th century.",
+      "source": "QWERTY keyboard layouts became standard in the early 20th century",
+      "series": [
+        {
+          "label": "1900",
+          "value": 0
+        },
+        {
+          "label": "1910",
+          "value": 25
+        },
+        {
+          "label": "1920",
+          "value": 50
+        },
+        {
+          "label": "1930",
+          "value": 75
+        },
+        {
+          "label": "1940",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "Keyboards began to include numeric pads in the 1970s with the rise of computers.",
+      "source": "Keyboards began to include numeric pads in the 1970s with the rise of computers",
+      "text": [
+        "Keyboards began to",
+        "include numeric pads",
+        "in the 1970s"
+      ]
+    },
+    {
+      "type": "terminal",
+      "say": "The first laptop computers featured built-in keyboards in the 1980s.",
+      "source": "The first laptop computers featured built-in keyboards in the 1980s",
+      "lines": [
+        {
+          "text": "laptop - keyboard",
+          "kind": "cmd"
+        }
+      ],
+      "label": "Laptop",
+      "kicker": "in the 1980s"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "SSH Tunneling",
+  "mood": "chill",
+  "facts": [
+    "The ssh -L option forwards a port on your local machine through the SSH server to another host.",
+    "The ssh -R option opens a port on the remote server and forwards it back to your machine.",
+    "The ssh -D option starts a SOCKS proxy on a local port.",
+    "The -N flag runs no remote command, so the connection only carries the tunnel.",
+    "The -f flag sends ssh to the background after login."
+  ],
+  "scenes": [
+    {"type": "hook", "title": ["SSH", "tunneling"], "icon": "Cable",
+     "source": "so the connection only carries the tunnel",
+     "say": "The connection only carries the tunnel."},
+    {"type": "diagram", "kicker": "ssh -L",
+     "nodes": [{"icon": "Laptop", "label": "Your machine"}, {"icon": "Server", "label": "SSH server"}, {"icon": "Database", "label": "Another host"}],
+     "links": [{"from": 0, "to": 1, "label": "tunnel", "tunnel": true}, {"from": 1, "to": 2, "label": "forward"}],
+     "source": "forwards a port on your local machine through the SSH server to another host",
+     "say": "The ssh -L option forwards a port on your local machine through the SSH server to another host."},
+    {"type": "diagram", "kicker": "ssh -R",
+     "nodes": [{"icon": "Server", "label": "Remote server"}, {"icon": "Laptop", "label": "Your machine"}],
+     "links": [{"from": 0, "to": 1, "label": "forwarded back", "tunnel": true}],
+     "source": "opens a port on the remote server and forwards it back to your machine",
+     "say": "The ssh -R option opens a port on the remote server and forwards it back to your machine."},
+    {"type": "terminal", "label": "ssh -D",
+     "lines": [{"text": "ssh -D 1080 user@host", "kind": "cmd"}, {"text": "SOCKS proxy on local port 1080", "kind": "out"}],
+     "source": "starts a SOCKS proxy on a local port",
+     "say": "The ssh -D option starts a SOCKS proxy on a local port."},
+    {"type": "steps", "kicker": "two flags",
+     "cards": [{"icon": "Terminal", "label": "-N  no remote command"}, {"icon": "Moon", "label": "-f  go to background"}],
+     "source": "sends ssh to the background after login",
+     "say": "The -N flag runs no remote command. The -f flag sends ssh to the background after login."}
+  ]
+}

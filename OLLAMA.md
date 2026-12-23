@@ -1,44 +1,38 @@
 # OLLAMA.md — make a video offline (local model rules)
 
-You make a short video by writing ONE small file: `spec.json`. Code does the rest
-(voice, captions, animation, render). Follow these steps exactly. Run commands from the
-`faceless-shorts` folder.
+The user asks for a video in plain words. You make it with ONE command. A script does everything
+else: it finds the facts, writes the scenes, makes the voice and captions, and renders the video.
+
+## WHAT YOU DO
+
+1. Work out the topic from the user's request: a short phrase of 2 to 5 words
+   ("ssh tunneling", "why the moon has phases"). Not the whole sentence.
+2. Run exactly this, from the `faceless-shorts` folder (set the Bash timeout to 600000):
+   ```
+   python tools/auto_make.py "<topic>" --yes
+   ```
+   - If the user gave their own facts, add them: `--facts "Fact one. Fact two."`
+   - It takes a few minutes. Wait for it to finish. Do not run it twice.
+3. When it finishes, read its output and tell the user:
+   - the video path printed after `DONE ->`
+   - the facts it used (the lines after "Drafted facts")
+   - that the facts came from the model's own memory (no internet), so they should check them.
+4. Stop. Do not start extra work.
 
 ## HARD RULES
 
-1. The ONLY file you create or edit is `shorts/short-N-<slug>/spec.json`.
-2. NEVER open, edit or rewrite: `beats.json`, any `*.gen.ts`, any `.tsx`, anything in
-   `tools/` or `remotion/`. They are generated or finished. If you think they are wrong,
-   tell the user instead of changing them.
-3. Write `spec.json` with the **Write tool, the whole file at once**. Never use Edit on it.
-4. Use ONLY facts the user gave you. Copy them into `facts` in spec.json. If the user gave only a
-   topic and no facts, STOP and ask them for the facts. Never add your own facts, numbers or
-   explanations. You have no internet.
-5. Do not run any command not listed here.
+1. Do NOT write or edit any file yourself. The script does that.
+2. Do NOT open or change anything in `tools/`, `remotion/`, `beats.json`, `spec.json` or `*.gen.ts`.
+3. Do NOT use `echo`, `cat >`, heredocs or redirects. Do NOT run any other command.
+4. If the script prints an error, show the last lines to the user and stop. Do not try to fix code.
+   Common errors: "out of memory" (ask the user to close other programs and try again).
+5. If the user wants a change ("make it shorter", "remove the third fact"), run the command
+   again with their wording in `--facts`, or tell them the new video will be a separate file.
 
-## STEPS
+## If the user wants to edit an existing video
 
-1. Create the folder:
-   ```
-   python tools/new_short.py <oneword>
-   ```
-   It prints the path, e.g. `shorts/short-17-honey/spec.json`. Use that exact path.
-   The new spec.json is an EMPTY PLACEHOLDER. The build refuses it until you do step 2.
-2. Write the whole `spec.json` for the user's topic (format below). This step is required:
-   the video shows exactly what is in spec.json, nothing else.
-3. Check it:
-   ```
-   python tools/build_spec.py shorts/short-17-honey --check
-   ```
-   If it prints `SPEC ERROR: ...`, fix that one thing, Write the whole file again, re-check.
-4. Build the video (takes a few minutes):
-   ```
-   python tools/offline_make.py shorts/short-17-honey
-   ```
-5. Tell the user the final path printed after `DONE ->`. Stop.
-
-If step 4 fails: read the last error lines. If it mentions `spec`, fix spec.json (step 2).
-Otherwise show the error to the user and stop. Do not try to fix code.
+Edit its `spec.json` (format below) and run `python tools/offline_make.py shorts/short-N-<name>`.
+Write the whole file at once with the Write tool, double quotes only.
 
 ## spec.json FORMAT
 
@@ -81,6 +75,35 @@ Otherwise show the error to the user and stop. Do not try to fix code.
 | `flow` | `items`* 2-5 short texts, `kicker` | boxes joined by arrows (steps, cause and effect) |
 | `ring` | `percent`* 0-100, `label`*, `kicker`, `stamp` | filling circle |
 | `statement` | `text`* list of 1-3 short lines, `kicker` | big bold words |
+| `diagram` | `nodes`* 2-5 of `{"icon": "Server", "label": "SSH server"}`, `links` list of `{"from": 0, "to": 1, "label": "tunnel", "tunnel": true}` (node numbers, 0 = first), `kicker` | icons joined by links with data packets travelling; `tunnel` = glowing pipe |
+| `terminal` | `lines`* 1-6 of `{"text": "ssh -D 1080 me@host", "kind": "cmd"}` (kind `cmd` is typed, `out` is the output), `label` (window title), `kicker` | a terminal typing commands |
+| `cycle` | `nodes`* 3-5 of `{"icon", "label"}`, `label` (centre words), `kicker` | stages in a loop with a light running round |
+| `trend` | `series`* 3-7 of `{"label": "2020", "value": 12}`, `unit`, `kicker` | a line that draws itself over labelled points |
+| `steps` | `cards`* 2-4 of `{"icon": "Lock", "label": "Encrypt"}`, `kicker` | icon cards in order, joined by a moving light |
+
+`hook` can also have `"icon": "Cable"` (a big icon in the title medallion).
+Icons are Lucide icon names (PascalCase), e.g. Laptop, Server, Database, Cloud, Lock, Key, Globe, Shield, Wifi, Terminal,
+Droplets, CloudRain, Sun, Zap, Flame, Leaf, Heart, Brain, Atom, Rocket, Clock, Coins, Truck, Factory, Book, Cpu, Network.
+Wrong icon names are rejected with a suggestion.
+
+### Look: `"mood"` (top level, from the style library)
+
+Pick ONE mood for the whole video; it sets the colours, font, background, drifting particles and how words arrive:
+`chill` calm tech, study, explainers · `monsoon` rain, weather, nature · `dreamy` soft, science wonder · `sad` quiet, serious, loss ·
+`workout` hard, loud, achievement · `josh` energy, pride, sports · `attitude` dark, bold, security, villains ·
+`nostalgia` history, memories · `devotional` and `sufi` faith, poetry · `folk` villages, culture · `love` and `shaadi` romance ·
+`party` and `retro_disco` fun, pop · `desh` national pride.
+Tech, networks, coding, science explainers: use `chill` (or `attitude` for security/danger, `monsoon` for weather and water).
+
+### Make it VISUAL (important)
+
+- The viewer hears the narration and reads the captions, so the screen must show something DIFFERENT: icons,
+  diagrams, typed commands, a moving chart. Do not repeat the narration as big text.
+- On-screen words are labels of 1 to 3 words. Never a full sentence.
+- Use at least 3 different visual types (`diagram`, `terminal`, `cycle`, `steps`, `trend`, `ring`, `number`, `compare`).
+  Use `statement` at most once, for the payoff.
+- Show a process or a connection as a `diagram` or `steps`. A repeating process is a `cycle`. Commands are a `terminal`.
+  A change over time is a `trend`. A share is a `ring`.
 
 Any scene can have `"color": "#4db8a8"` (hex). Any scene can have `"art": "<name>"` (an animated drawing from remotion/src/art/<name>.tsx; only names that exist) and `"art_pos"`: top, center or bottom. `kicker` = small label at the top.
 Top level `"host": "<name>"` keeps one drawing (a character such as an animal) on screen for the whole video, under the
@@ -104,5 +127,6 @@ a picture for a thing, a flash on the payoff word. Cue text must only repeat wha
 - Surprising claim → `hook` first.
 - A quantity → `number`. Two or more quantities to compare → `compare`.
 - A share or percentage → `ring`.
-- A list of facts → `points`. A process or chain of causes → `flow`.
+- A process, connection or chain of causes → `diagram` (or `steps`). A loop → `cycle`. Commands → `terminal`.
+- A change over time → `trend`. (`points` and `flow` are the old text-only versions: avoid them.)
 - The punchline in a few words → `statement`.

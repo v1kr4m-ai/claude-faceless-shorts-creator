@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Read",
+      "Write(shorts/**)",
+      "Bash(python tools/*)",
+      "Bash(python -m json.tool *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(dir *)",
+      "Bash(type *)"
+    ]
+  }
+}

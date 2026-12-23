@@ -1,0 +1,108 @@
+{
+  "title": "SSH Tunneling",
+  "mood": "chill",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "The ssh -L option forwards a port on your local machine through the SSH server to another host.",
+      "source": "The ssh -L option forwards a port on your local machine through the SSH server to another host",
+      "title": [
+        "SSH Tunneling",
+        "Secure Connections"
+      ],
+      "icon": "Shield"
+    },
+    {
+      "type": "diagram",
+      "say": "The ssh -R option opens a port on the remote server and forwards it back to your machine.",
+      "source": "The ssh -R option opens a port on the remote server and forwards it back to your machine",
+      "nodes": [
+        {
+          "icon": "Server",
+          "label": "SSH Server"
+        },
+        {
+          "icon": "Laptop",
+          "label": "Local Machine"
+        },
+        {
+          "icon": "Laptop",
+          "label": "Remote Machine"
+        }
+      ],
+      "kicker": "Local to Remote",
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": "tunnel",
+          "tunnel": true
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "tunnel",
+          "tunnel": true
+        }
+      ]
+    },
+    {
+      "type": "terminal",
+      "say": "The ssh -D option starts a SOCKS proxy on a local port.",
+      "source": "The ssh -D option starts a SOCKS proxy on a local port",
+      "lines": [
+        {
+          "text": "ssh -L 1080:localhost:80 me@remote",
+          "kind": "cmd"
+        },
+        {
+          "text": "ssh -R 1080:localhost:80 me@remote",
+          "kind": "cmd"
+        },
+        {
+          "text": "ssh -D 1080 me@remote",
+          "kind": "cmd"
+        }
+      ]
+    },
+    {
+      "type": "cycle",
+      "say": "The -N flag runs no remote command, so the connection only carries the tunnel.",
+      "source": "The -N flag runs no remote command, so the connection only carries the tunnel",
+      "nodes": [
+        {
+          "icon": "Lock",
+          "label": "-L"
+        },
+        {
+          "icon": "Lock",
+          "label": "-R"
+        },
+        {
+          "icon": "Lock",
+          "label": "-D"
+        }
+      ],
+      "label": "SSH Options",
+      "kicker": "Loop Through"
+    },
+    {
+      "type": "statement",
+      "say": "The -f flag sends ssh to the background after login.",
+      "source": "The -f flag sends ssh to the background after login",
+      "text": [
+        "Secure",
+        "Connections",
+        "Everywhere"
+      ],
+      "kicker": "SSH Tunneling"
+    }
+  ],
+  "facts": [
+    "The ssh -L option forwards a port on your local machine through the SSH server to another host.",
+    "The ssh -R option opens a port on the remote server and forwards it back to your machine.",
+    "The ssh -D option starts a SOCKS proxy on a local port.",
+    "The -N flag runs no remote command, so the connection only carries the tunnel.",
+    "The -f flag sends ssh to the background after login."
+  ]
+}

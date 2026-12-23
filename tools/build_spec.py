@@ -36,6 +36,13 @@ Scene types and their fields (all optional unless marked *):
   flow       items* [text] (2-5)  kicker       (boxes joined by arrows)
   ring       percent* (0-100)  label*  kicker  stamp
   statement  text* [line1, line2, ...] (1-3 short lines)  kicker
+  diagram    nodes* [{icon, label}] (2-5)  links [{from, to, label, tunnel}]  kicker     (animated network/process)
+  terminal   lines* [{text, kind: cmd|out}] (1-6)  label (window title)  kicker          (typed commands)
+  cycle      nodes* [{icon, label}] (3-5)  label (centre text)  kicker                    (a loop of stages)
+  trend      series* [{label, value}] (3-7)  unit  kicker                                 (a line that draws itself)
+  steps      cards* [{icon, label}] (2-4)  kicker                                         (icon cards in order)
+  hook may also have "icon" (a Lucide icon name). icons are Lucide names: Server, Laptop, Lock, Cloud, Droplets ...
+Top-level "mood": one of styles/moods.json (palette, font, particles and how words arrive, from the style library).
 Any scene may have "color": "#hex", "art": "<drawing>", and "cues" (visuals on a spoken word, see tools/cues.py).
 Top level: "host": "<drawing>" keeps one drawing on screen for the whole video (it reacts to the cues);
 "auto_cues": false turns off the cues found automatically in the narration.
@@ -57,7 +64,88 @@ LOOP_SEC = 1.0     # last second repeats the hook so the video loops
 TYPES = {
     "hook": ["title"], "number": ["value", "label"], "compare": ["bars"], "points": ["items"],
     "flow": ["items"], "ring": ["percent", "label"], "statement": ["text"],
+    # animated visuals (remotion/src/lib/visuals.tsx)
+    "diagram": ["nodes"], "terminal": ["lines"], "cycle": ["nodes"], "trend": ["series"], "steps": ["cards"],
+    # added for Cursed PPTMaker: a table that fills row by row, and a picture (media/<image>) with a slow push-in
+    "table": ["header", "rows"], "photo": ["image"],
 }
+_ICONS = None
+
+
+def icon_names():
+    """All Lucide icon names (read from the installed package), or None if it is not installed."""
+    global _ICONS
+    if _ICONS is None:
+        p = os.path.join(ROOT, "remotion", "node_modules", "lucide-react", "dist", "lucide-react.d.ts")
+        try:
+            _ICONS = set(re.findall(r"declare const (\w+):", open(p, encoding="utf-8").read())) or False
+        except OSError:
+            _ICONS = False
+    return _ICONS or None
+
+
+def moods():
+    try:
+        return json.load(open(os.path.join(ROOT, "styles", "moods.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def check_visual(i, t, s):
+    """Fields of the animated scene types."""
+    where = f"scene {i} ({t})"
+    icons = icon_names()
+
+    def icon_ok(name):
+        if not isinstance(name, str) or not name.strip():
+            fail(f"{where}: every icon must be a Lucide icon name such as \"Server\"")
+        if icons and name not in icons:
+            import difflib
+            near = difflib.get_close_matches(name, sorted(icons), n=3, cutoff=0.5)
+            fail(f"{where}: icon {name!r} is not a Lucide icon name" + (f"; did you mean {near}?" if near else ""))
+
+    if t in ("diagram", "cycle"):
+        lo = 2 if t == "diagram" else 3
+        nodes = s["nodes"]
+        if not (isinstance(nodes, list) and lo <= len(nodes) <= 5 and all(
+                isinstance(n, dict) and isinstance(n.get("label"), str) and n["label"].strip() for n in nodes)):
+            fail(f"{where}: 'nodes' must be {lo}-5 items like {{\"icon\": \"Server\", \"label\": \"Server\"}}")
+        for n in nodes:
+            icon_ok(n.get("icon"))
+        for l in s.get("links", []) or []:
+            if not (isinstance(l, dict) and isinstance(l.get("from"), int) and isinstance(l.get("to"), int)
+                    and 0 <= l["from"] < len(nodes) and 0 <= l["to"] < len(nodes) and l["from"] != l["to"]):
+                fail(f"{where}: each link needs 'from' and 'to' as node numbers (0 is the first node)")
+    elif t == "terminal":
+        ln = s["lines"]
+        if not (isinstance(ln, list) and 1 <= len(ln) <= 6 and all(isinstance(x, dict) and isinstance(x.get("text"), str) and x["text"].strip() for x in ln)):
+            fail(f"{where}: 'lines' must be 1-6 items like {{\"text\": \"ssh -L 8080:localhost:80 me@host\", \"kind\": \"cmd\"}} (kind cmd or out)")
+    elif t == "trend":
+        se = s["series"]
+        if not (isinstance(se, list) and 3 <= len(se) <= 7 and all(
+                isinstance(x, dict) and isinstance(x.get("label"), str) and isinstance(x.get("value"), (int, float)) for x in se)):
+            fail(f"{where}: 'series' must be 3-7 items like {{\"label\": \"2020\", \"value\": 12}}")
+    elif t == "steps":
+        cd = s["cards"]
+        if not (isinstance(cd, list) and 2 <= len(cd) <= 4 and all(
+                isinstance(x, dict) and isinstance(x.get("label"), str) and x["label"].strip() for x in cd)):
+            fail(f"{where}: 'cards' must be 2-4 items like {{\"icon\": \"Lock\", \"label\": \"Encrypt\"}}")
+        for x in cd:
+            icon_ok(x.get("icon"))
+    elif t == "table":
+        h, rows = s["header"], s["rows"]
+        cell = lambda c: isinstance(c, (str, int, float)) and str(c).strip()
+        if not (isinstance(h, list) and 2 <= len(h) <= 4 and all(cell(x) for x in h)):
+            fail(f"{where}: 'header' must be 2-4 short column names")
+        if not (isinstance(rows, list) and 2 <= len(rows) <= 6 and all(
+                isinstance(r, list) and len(r) == len(h) and all(cell(c) for c in r) for r in rows)):
+            fail(f"{where}: 'rows' must be 2-6 rows, each with {len(h)} short cells")
+    elif t == "photo":
+        img = s["image"]
+        if not (isinstance(img, str) and os.path.isfile(os.path.join(ROOT, "media", img))):
+            fail(f"{where}: image {img!r} not found under media/ (path is relative to media/)")
+    if t == "hook" and s.get("icon"):
+        icon_ok(s["icon"])
 
 
 def fail(msg):
@@ -68,11 +156,25 @@ def load(short_dir):
     p = os.path.join(short_dir, "spec.json")
     if not os.path.exists(p):
         fail(f"{p} not found")
+    text = open(p, encoding="utf-8-sig").read()
+    if not text.strip():
+        fail("spec.json is EMPTY. Write the whole file with the Write tool (not echo/cat/redirects).")
     try:
-        spec = json.load(open(p, encoding="utf-8"))
+        return json.loads(text)
     except json.JSONDecodeError as e:
-        fail(f"spec.json is not valid JSON: {e}. Re-write the whole file with the Write tool.")
-    return spec
+        first = e
+    # Small models often write the file with echo, which leaves literal \n and \" in it.
+    # Repair the usual damage; if it still fails, report the ORIGINAL error.
+    fixed = text.strip().strip("'").replace("\\n", "\n").replace('\\"', '"')
+    fixed = re.sub(r",(\s*[}\]])", r"\1", fixed)  # trailing commas
+    try:
+        spec = json.loads(fixed)
+        open(p, "w", encoding="utf-8").write(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+        print("note: spec.json had escape damage (literal \\n); repaired and re-saved it.")
+        return spec
+    except json.JSONDecodeError:
+        fail(f"spec.json is not valid JSON: {first}. Write the whole file again with the Write tool "
+             "(never echo, cat or heredoc). Use double quotes only.")
 
 
 def names(short_dir):
@@ -129,7 +231,7 @@ def check_grounding(spec, scenes):
         if " ".join(words(src)) not in fact_text:
             fail(f"scene {i}: \"source\" ({src!r}) is not found in \"facts\". Copy the phrase exactly from facts.")
         own = set()
-        for k in ("title", "label", "kicker", "text", "items", "bars", "stamp", "sub"):
+        for k in ("title", "label", "kicker", "text", "items", "bars", "stamp", "sub", "header", "rows", "caption"):
             own |= {stem(w) for w in words(json.dumps(s.get(k, ""), ensure_ascii=False))}
         unknown = sorted({w for w in words(s["say"]) if len(w) >= 5 and w not in STOP
                           and stem(w) not in fact_words and stem(w) not in own})
@@ -147,8 +249,8 @@ def validate(spec):
     if os.path.exists(tpl) and spec.get("scenes") == json.load(open(tpl, encoding="utf-8")).get("scenes"):
         fail("spec.json is just the Venus example. Write your own scenes for your topic.")
     scenes = spec.get("scenes")
-    if not isinstance(scenes, list) or not (3 <= len(scenes) <= 8):
-        fail("'scenes' must be a list of 3 to 8 scenes")
+    if not isinstance(scenes, list) or not (3 <= len(scenes) <= 60):
+        fail("'scenes' must be a list of 3 to 60 scenes")
     for i, s in enumerate(scenes):
         t = s.get("type")
         if t not in TYPES:
@@ -179,6 +281,10 @@ def validate(spec):
             fail(f"scene {i + 1}: art '{s['art']}' has no drawing in remotion/src/art/")
         if t == "statement" and not (isinstance(s["text"], list) and 1 <= len(s["text"]) <= 3):
             fail(f"scene {i + 1}: 'text' must be a list of 1-3 short lines")
+        check_visual(i + 1, t, s)
+    mood = spec.get("mood")
+    if mood and moods() and mood not in moods():
+        fail(f"mood {mood!r} is not one of {sorted(moods())}")
     host = spec.get("host")
     if host and not os.path.exists(os.path.join(ROOT, "remotion", "src", "art", f"{host}.tsx")):
         fail(f"host '{host}' has no drawing in remotion/src/art/")
@@ -235,6 +341,8 @@ def write_scenes(shot_dir, spec, scenes, vo, dur_sec):
     for i, s in enumerate(scenes):
         end = starts[i + 1] if i + 1 < len(scenes) else total - loop
         d = {k: v for k, v in s.items() if k not in ("say", "cues")}
+        if spec.get("mood"):
+            d["mood"] = spec["mood"]
         d["from"], d["dur"] = starts[i], max(1, end - starts[i])
         out.append(d)
     body = ("// AUTO-GENERATED by tools/build_spec.py — do not edit.\n"

@@ -9,6 +9,7 @@ import { AbsoluteFill, Sequence, useCurrentFrame } from 'remotion';
 import { BigTitle, Captions, EASE_INOUT, EASE_OUT, Kicker, ProgressBar, ShortsBackdrop, prog } from './shorts';
 import type { VoLine } from './shorts';
 import { ART } from '../art/registry';
+import { Ambient, CycleScene, DiagramScene, MoodHook, PhotoScene, StepsScene, TableScene, TerminalScene, TrendScene, hasMood, themeOf } from './visuals';
 
 export type SpecScene = {
   type: string;
@@ -28,23 +29,34 @@ export type SpecScene = {
   stamp?: string;
   art?: string;
   art_pos?: 'top' | 'center' | 'bottom';
+  mood?: string;
+  icon?: string;
+  nodes?: { icon: string; label: string }[];
+  links?: { from: number; to: number; label?: string; tunnel?: boolean }[];
+  lines?: { text: string; kind?: string }[];
+  series?: { label: string; value: number }[];
+  cards?: { icon: string; label: string }[];
+  header?: string[];
+  rows?: (string | number)[][];
+  image?: string; // photo scene: a file under media/ (public root)
+  caption?: string;
 };
 
-const GOLD = '#f5d76e';
 const TEAL = '#4db8a8';
 const ORANGE = '#e8a958';
 const PINK = '#e07a9a';
-const CYCLE = [ORANGE, TEAL, PINK, GOLD];
 const FONT = 'Inter, system-ui, sans-serif';
+// the active look; SpecShort sets it from the mood before anything renders (default = the original look)
+const THEME = { accent: '#f5d76e', font: FONT, cycle: [ORANGE, TEAL, PINK, '#f5d76e'] as string[] };
 
-const colorOf = (s: SpecScene, i = 0) => s.color || CYCLE[i % CYCLE.length];
+const colorOf = (s: SpecScene, i = 0) => s.color || THEME.cycle[i % THEME.cycle.length];
 
 const StampText: React.FC<{ text?: string; y?: number }> = ({ text, y = 1130 }) => {
   const frame = useCurrentFrame();
   if (!text) return null;
   const p = EASE_OUT(prog(frame, 40, 54));
   return (
-    <div style={{ position: 'absolute', top: y, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 110, color: GOLD, opacity: p, transform: `scale(${0.85 + 0.15 * p})` }}>
+    <div style={{ position: 'absolute', top: y, left: 0, right: 0, textAlign: 'center', fontFamily: THEME.font, fontWeight: 800, fontSize: 110, color: THEME.accent, opacity: p, transform: `scale(${0.85 + 0.15 * p})` }}>
       {text}
     </div>
   );
@@ -54,7 +66,7 @@ const Hook: React.FC<{ s: SpecScene; orb?: boolean }> = ({ s, orb = true }) => {
   const frame = useCurrentFrame() + 24; // warm: fully composed at frame 0
   const pulse = 1 + 0.025 * Math.sin(frame / 14);
   const c = colorOf(s);
-  const lines = (s.title && s.title.length ? s.title : ['']).map((t, i) => ({ text: t, color: i === 0 ? '#ffffff' : GOLD }));
+  const lines = (s.title && s.title.length ? s.title : ['']).map((t, i) => ({ text: t, color: i === 0 ? '#ffffff' : THEME.accent }));
   return (
     <>
       <BigTitle warm lines={lines} subtitle={s.sub} />
@@ -70,7 +82,7 @@ const NumberScene: React.FC<{ s: SpecScene }> = ({ s }) => {
   return (
     <>
       {s.kicker ? <Kicker text={s.kicker} color={c} /> : null}
-      <div style={{ position: 'absolute', top: 560, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, color: '#fff' }}>
+      <div style={{ position: 'absolute', top: 560, left: 0, right: 0, textAlign: 'center', fontFamily: THEME.font, color: '#fff' }}>
         <div style={{ fontSize: 300, fontWeight: 800, color: c, lineHeight: 1 }}>
           {n.toLocaleString('en-US')}
           <span style={{ fontSize: 120 }}>{s.unit ?? ''}</span>
@@ -88,13 +100,13 @@ const Compare: React.FC<{ s: SpecScene }> = ({ s }) => {
   const max = Math.max(1, ...bars.map((b) => b.value));
   return (
     <>
-      {s.kicker ? <Kicker text={s.kicker} color={GOLD} /> : null}
+      {s.kicker ? <Kicker text={s.kicker} color={THEME.accent} /> : null}
       {bars.map((b, i) => {
         const w = 800 * (b.value / max) * EASE_OUT(prog(frame, i * 14, i * 14 + 24));
         return (
-          <div key={i} style={{ position: 'absolute', top: 430 + i * 190, left: 140, fontFamily: FONT, color: '#fff' }}>
+          <div key={i} style={{ position: 'absolute', top: 430 + i * 190, left: 140, fontFamily: THEME.font, color: '#fff' }}>
             <div style={{ fontSize: 44, marginBottom: 12 }}>{b.label} · {b.value.toLocaleString('en-US')}{s.unit && b.value !== 1 ? ' ' + s.unit : ''}</div>
-            <div style={{ width: Math.max(4, w), height: 76, borderRadius: 14, background: CYCLE[i % CYCLE.length] }} />
+            <div style={{ width: Math.max(4, w), height: 76, borderRadius: 14, background: THEME.cycle[i % THEME.cycle.length] }} />
           </div>
         );
       })}
@@ -109,12 +121,12 @@ const Points: React.FC<{ s: SpecScene }> = ({ s }) => {
   const gap = Math.max(14, Math.floor((s.dur - 20) / Math.max(1, items.length)));
   return (
     <>
-      {s.kicker ? <Kicker text={s.kicker} color={GOLD} /> : null}
+      {s.kicker ? <Kicker text={s.kicker} color={THEME.accent} /> : null}
       {items.map((t, i) => {
         const p = EASE_OUT(prog(frame, 10 + i * gap, 10 + i * gap + 14));
         return (
-          <div key={i} style={{ position: 'absolute', top: 360 + i * 190, left: 90, right: 90, display: 'flex', alignItems: 'center', gap: 32, opacity: p, transform: `translateX(${(1 - p) * -60}px)`, fontFamily: FONT, color: '#fff' }}>
-            <div style={{ width: 96, height: 96, borderRadius: '50%', background: CYCLE[i % CYCLE.length], color: '#101418', fontSize: 52, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{i + 1}</div>
+          <div key={i} style={{ position: 'absolute', top: 360 + i * 190, left: 90, right: 90, display: 'flex', alignItems: 'center', gap: 32, opacity: p, transform: `translateX(${(1 - p) * -60}px)`, fontFamily: THEME.font, color: '#fff' }}>
+            <div style={{ width: 96, height: 96, borderRadius: '50%', background: THEME.cycle[i % THEME.cycle.length], color: '#101418', fontSize: 52, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{i + 1}</div>
             <div style={{ fontSize: 54, fontWeight: 600, lineHeight: 1.15 }}>{t}</div>
           </div>
         );
@@ -129,14 +141,14 @@ const Flow: React.FC<{ s: SpecScene }> = ({ s }) => {
   const gap = Math.max(14, Math.floor((s.dur - 20) / Math.max(1, items.length)));
   return (
     <>
-      {s.kicker ? <Kicker text={s.kicker} color={GOLD} /> : null}
+      {s.kicker ? <Kicker text={s.kicker} color={THEME.accent} /> : null}
       {items.map((t, i) => {
         const p = EASE_OUT(prog(frame, 8 + i * gap, 8 + i * gap + 14));
         const top = 330 + i * 195;
         return (
           <React.Fragment key={i}>
-            <div style={{ position: 'absolute', top, left: 160, right: 160, height: 120, borderRadius: 24, background: CYCLE[i % CYCLE.length], color: '#101418', fontFamily: FONT, fontSize: 52, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: p, transform: `scale(${0.9 + 0.1 * p})`, textAlign: 'center', padding: '0 24px' }}>{t}</div>
-            {i < items.length - 1 ? <div style={{ position: 'absolute', top: top + 118, left: 0, right: 0, textAlign: 'center', fontSize: 64, color: '#fff', opacity: p, fontFamily: FONT }}>↓</div> : null}
+            <div style={{ position: 'absolute', top, left: 160, right: 160, height: 120, borderRadius: 24, background: THEME.cycle[i % THEME.cycle.length], color: '#101418', fontFamily: THEME.font, fontSize: 52, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: p, transform: `scale(${0.9 + 0.1 * p})`, textAlign: 'center', padding: '0 24px' }}>{t}</div>
+            {i < items.length - 1 ? <div style={{ position: 'absolute', top: top + 118, left: 0, right: 0, textAlign: 'center', fontSize: 64, color: '#fff', opacity: p, fontFamily: THEME.font }}>↓</div> : null}
           </React.Fragment>
         );
       })}
@@ -158,10 +170,10 @@ const Ring: React.FC<{ s: SpecScene }> = ({ s }) => {
         <circle cx={540} cy={420} r={R} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth={46} />
         <circle cx={540} cy={420} r={R} fill="none" stroke={c} strokeWidth={46} strokeLinecap="round" strokeDasharray={`${C * (pct / 100) * p} ${C}`} transform="rotate(-90 540 420)" />
       </svg>
-      <div style={{ position: 'absolute', top: 600, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, color: '#fff' }}>
+      <div style={{ position: 'absolute', top: 600, left: 0, right: 0, textAlign: 'center', fontFamily: THEME.font, color: '#fff' }}>
         <div style={{ fontSize: 220, fontWeight: 800, color: c, lineHeight: 1 }}>{Math.round(pct * p)}%</div>
       </div>
-      <div style={{ position: 'absolute', top: 1090, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, color: '#fff', fontSize: 48, letterSpacing: 6 }}>
+      <div style={{ position: 'absolute', top: 1090, left: 0, right: 0, textAlign: 'center', fontFamily: THEME.font, color: '#fff', fontSize: 48, letterSpacing: 6 }}>
         {(s.label ?? '').toUpperCase()}
       </div>
       <StampText text={s.stamp} y={1190} />
@@ -174,11 +186,11 @@ const Statement: React.FC<{ s: SpecScene }> = ({ s }) => {
   const lines = s.text && s.text.length ? s.text : [''];
   return (
     <>
-      {s.kicker ? <Kicker text={s.kicker} color={GOLD} /> : null}
-      <div style={{ position: 'absolute', top: 520, left: 70, right: 70, textAlign: 'center', fontFamily: FONT, fontWeight: 800, textTransform: 'uppercase', lineHeight: 1.12 }}>
+      {s.kicker ? <Kicker text={s.kicker} color={THEME.accent} /> : null}
+      <div style={{ position: 'absolute', top: 520, left: 70, right: 70, textAlign: 'center', fontFamily: THEME.font, fontWeight: 800, textTransform: 'uppercase', lineHeight: 1.12 }}>
         {lines.map((t, i) => {
           const p = EASE_OUT(prog(frame, i * 12, i * 12 + 16));
-          return <div key={i} style={{ fontSize: 112, color: i === lines.length - 1 && lines.length > 1 ? GOLD : '#fff', opacity: p, transform: `translateY(${(1 - p) * 24}px)` }}>{t}</div>;
+          return <div key={i} style={{ fontSize: 112, color: i === lines.length - 1 && lines.length > 1 ? THEME.accent : '#fff', opacity: p, transform: `translateY(${(1 - p) * 24}px)` }}>{t}</div>;
         })}
       </div>
     </>
@@ -210,7 +222,14 @@ const SceneView: React.FC<{ s: SpecScene; host: boolean }> = ({ s, host }) => (
 
 const SceneBody: React.FC<{ s: SpecScene; host: boolean }> = ({ s, host }) => {
   switch (s.type) {
-    case 'hook': return <Hook s={s} orb={!host} />;
+    case 'hook': return hasMood(s.mood) ? <MoodHook s={s} t={themeOf(s.mood)} /> : <Hook s={s} orb={!host} />;
+    case 'diagram': return <DiagramScene s={s} t={themeOf(s.mood)} />;
+    case 'terminal': return <TerminalScene s={s} t={themeOf(s.mood)} />;
+    case 'cycle': return <CycleScene s={s} t={themeOf(s.mood)} />;
+    case 'trend': return <TrendScene s={s} t={themeOf(s.mood)} />;
+    case 'steps': return <StepsScene s={s} t={themeOf(s.mood)} />;
+    case 'table': return <TableScene s={s} t={themeOf(s.mood)} />;
+    case 'photo': return <PhotoScene s={s} t={themeOf(s.mood)} />;
     case 'number': return <NumberScene s={s} />;
     case 'compare': return <Compare s={s} />;
     case 'points': return <Points s={s} />;
@@ -261,7 +280,7 @@ const PopCard: React.FC<{ c: Cue; f: number; slot: P; right: boolean }> = ({ c, 
   const inP = EASE_OUT(prog(f, c.at, c.at + 12));
   const float = Math.sin((f - c.at) * 0.1) * 5;
   const box: React.CSSProperties = {
-    position: 'absolute', left: slot.x, top: slot.y, width: 390, opacity: e, fontFamily: FONT,
+    position: 'absolute', left: slot.x, top: slot.y, width: 390, opacity: e, fontFamily: THEME.font,
     transform: `translate(${(1 - inP) * (right ? 60 : -60)}px, ${float}px) scale(${0.7 + 0.3 * inP})`,
     transformOrigin: right ? 'left center' : 'right center',
   };
@@ -277,7 +296,7 @@ const PopCard: React.FC<{ c: Cue; f: number; slot: P; right: boolean }> = ({ c, 
   const tile = c.style === 'element' ? TILE[c.icon ?? ''] ?? '#7fa8ff' : '';
   const shine = prog(f, c.at + 6, c.at + 30);
   return (
-    <div style={{ ...box, display: 'flex', alignItems: 'center', gap: 22, padding: 18, borderRadius: 30, background: 'rgba(14,18,26,0.9)', border: '2px solid rgba(255,255,255,0.14)', boxShadow: `0 18px 50px rgba(0,0,0,0.45), 0 0 40px ${tile || GOLD}33` }}>
+    <div style={{ ...box, display: 'flex', alignItems: 'center', gap: 22, padding: 18, borderRadius: 30, background: 'rgba(14,18,26,0.9)', border: '2px solid rgba(255,255,255,0.14)', boxShadow: `0 18px 50px rgba(0,0,0,0.45), 0 0 40px ${tile || THEME.accent}33` }}>
       {tile ? (
         <div style={{ position: 'relative', width: 150, height: 150, flexShrink: 0, borderRadius: 20, overflow: 'hidden', background: `linear-gradient(145deg, #ffffffaa, ${tile} 35%, ${tile} 70%, #00000055)`, color: '#14181f' }}>
           <div style={{ position: 'absolute', top: 10, left: 14, fontSize: 26, fontWeight: 700 }}>{c.n}</div>
@@ -287,7 +306,7 @@ const PopCard: React.FC<{ c: Cue; f: number; slot: P; right: boolean }> = ({ c, 
       ) : c.icon ? <div style={{ fontSize: 84, lineHeight: 1 }}>{c.icon}</div> : null}
       <div style={{ minWidth: 0 }}>
         <div style={{ fontSize: 50, fontWeight: 800, color: '#fff', lineHeight: 1.05 }}>{c.text}</div>
-        {c.sub ? <div style={{ fontSize: 30, marginTop: 8, color: tile || GOLD, textTransform: 'uppercase', letterSpacing: 2 }}>{c.sub}</div> : null}
+        {c.sub ? <div style={{ fontSize: 30, marginTop: 8, color: tile || THEME.accent, textTransform: 'uppercase', letterSpacing: 2 }}>{c.sub}</div> : null}
       </div>
     </div>
   );
@@ -303,7 +322,7 @@ const CueOverlay: React.FC<{ cues: Cue[]; scenes: SpecScene[]; cam: Cam; host: b
         if (c.kind === 'pulse') {
           return <svg key={i} width={1080} height={1920} style={{ position: 'absolute' }}>{pts.map((p, k) => [0, 14].map((d) => {
             const r = prog(f, c.at + d + k * 2, c.at + d + k * 2 + 24);
-            return r > 0 && r < 1 ? <circle key={`${k}-${d}`} cx={p.x} cy={p.y} r={14 + r * 80 * cam.s} fill="none" stroke={c.color ?? GOLD} strokeWidth={6 * (1 - r)} opacity={1 - r} /> : null;
+            return r > 0 && r < 1 ? <circle key={`${k}-${d}`} cx={p.x} cy={p.y} r={14 + r * 80 * cam.s} fill="none" stroke={c.color ?? THEME.accent} strokeWidth={6 * (1 - r)} opacity={1 - r} /> : null;
           }))}</svg>;
         }
         if (c.kind === 'count') {
@@ -315,7 +334,7 @@ const CueOverlay: React.FC<{ cues: Cue[]; scenes: SpecScene[]; cam: Cam; host: b
             if (pin <= 0) return null;
             const o = 1 - prog(f, c.end - 10, c.end);
             return (
-              <div key={k} style={{ position: 'absolute', left: p.x - sz / 2, top: p.y - sz / 2, width: sz, height: sz, borderRadius: sz / 2, background: GOLD, color: '#141820', fontFamily: FONT, fontWeight: 800, fontSize: sz * 0.6, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: o, transform: `scale(${pin * (1 + 0.3 * (1 - prog(f, t0 + 4, t0 + 12)))})`, boxShadow: `0 0 0 ${8 * (1 - prog(f, t0, t0 + 14))}px ${GOLD}55, 0 6px 18px rgba(0,0,0,.4)` }}>{k + 1}</div>
+              <div key={k} style={{ position: 'absolute', left: p.x - sz / 2, top: p.y - sz / 2, width: sz, height: sz, borderRadius: sz / 2, background: THEME.accent, color: '#141820', fontFamily: THEME.font, fontWeight: 800, fontSize: sz * 0.6, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: o, transform: `scale(${pin * (1 + 0.3 * (1 - prog(f, t0 + 4, t0 + 12)))})`, boxShadow: `0 0 0 ${8 * (1 - prog(f, t0, t0 + 14))}px ${THEME.accent}55, 0 6px 18px rgba(0,0,0,.4)` }}>{k + 1}</div>
             );
           })}</React.Fragment>;
         }
@@ -337,7 +356,7 @@ const CueOverlay: React.FC<{ cues: Cue[]; scenes: SpecScene[]; cam: Cam; host: b
             <React.Fragment key={i}>
               {lead ? <svg width={1080} height={1920} style={{ position: 'absolute', opacity: e }}>
                 <line x1={from.x} y1={from.y} x2={from.x + (lead.x - from.x) * grow} y2={from.y + (lead.y - from.y) * grow} stroke="#ffffffaa" strokeWidth={4} strokeDasharray="10 8" />
-                <circle cx={lead.x} cy={lead.y} r={10 * grow} fill={GOLD} />
+                <circle cx={lead.x} cy={lead.y} r={10 * grow} fill={THEME.accent} />
               </svg> : null}
               <PopCard c={c} f={f} slot={slot} right={right} />
             </React.Fragment>
@@ -402,11 +421,22 @@ const Stage: React.FC<{ scenes: SpecScene[]; cues: Cue[]; host: string; loopFram
   );
 };
 
-export const SpecShort: React.FC<{ scenes: SpecScene[]; cues?: Cue[]; host?: string; vo: VoLine[]; loopFrames: number; totalFrames: number }> = ({ scenes, cues = [], host = '', vo, loopFrames, totalFrames }) => (
-  <AbsoluteFill>
-    <ShortsBackdrop />
-    <Stage scenes={scenes} cues={cues} host={host} loopFrames={loopFrames} totalFrames={totalFrames} />
-    <Captions lines={vo} y={1500} plate={!!host} />
-    <ProgressBar />
-  </AbsoluteFill>
-);
+export const SpecShort: React.FC<{ scenes: SpecScene[]; cues?: Cue[]; host?: string; vo: VoLine[]; loopFrames: number; totalFrames: number }> = ({ scenes, cues = [], host = '', vo, loopFrames, totalFrames }) => {
+  const mood = scenes[0]?.mood;
+  const on = hasMood(mood);
+  if (on) {
+    const t = themeOf(mood);
+    THEME.accent = t.accent;
+    THEME.font = t.display;
+    THEME.cycle = [t.accent, t.accent2, t.text, t.accent];
+  }
+  const th = themeOf(mood);
+  return (
+    <AbsoluteFill>
+      {on ? <Ambient mood={mood} /> : <ShortsBackdrop />}
+      <Stage scenes={scenes} cues={cues} host={host} loopFrames={loopFrames} totalFrames={totalFrames} />
+      {on ? <Captions lines={vo} y={1500} plate={!!host} accent={th.accent} font={th.body} upper={th.m.upper} /> : <Captions lines={vo} y={1500} plate={!!host} />}
+      <ProgressBar color={on ? th.accent : undefined} />
+    </AbsoluteFill>
+  );
+};

@@ -1,0 +1,85 @@
+{
+  "title": "Build a Bot Easy as Python",
+  "mood": "chill",
+  "facts": [
+    "You can use Python to create a telegram bot.",
+    "You need to register a bot on the Telegram website to get a token.",
+    "You can use the Python-Telegram-Bot library to simplify development.",
+    "Telegram bots can receive and send messages.",
+    "You must define handlers to process updates from the Telegram server."
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "You can use Python to create a telegram bot.",
+      "source": "You can use Python to create a telegram bot",
+      "title": [
+        "Build a Bot",
+        "Easy as Python"
+      ],
+      "icon": "Terminal"
+    },
+    {
+      "type": "statement",
+      "say": "You need to register a bot on the Telegram website to get a token.",
+      "source": "You need to register a bot on the Telegram website to get a token",
+      "text": [
+        "You need to",
+        "register a bot",
+        "on the Telegram"
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "You can use the Python-Telegram-Bot library to simplify development.",
+      "source": "You can use the Python-Telegram-Bot library to simplify development",
+      "text": [
+        "You can use",
+        "the Python-Telegram-Bot library",
+        "to simplify development."
+      ]
+    },
+    {
+      "type": "diagram",
+      "say": "Telegram bots can receive and send messages.",
+      "source": "Telegram bots can receive and send messages",
+      "nodes": [
+        {
+          "icon": "Globe",
+          "label": "Send"
+        },
+        {
+          "icon": "Cloud",
+          "label": "Bot"
+        },
+        {
+          "icon": "Globe",
+          "label": "Receive"
+        }
+      ],
+      "kicker": "send and receive",
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "tunnel": true
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "tunnel": true
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "You must define handlers to process updates from the Telegram server.",
+      "source": "You must define handlers to process updates from the Telegram server",
+      "text": [
+        "You must define",
+        "handlers to process",
+        "updates from the"
+      ]
+    }
+  ]
+}

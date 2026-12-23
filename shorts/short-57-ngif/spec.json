@@ -1,0 +1,113 @@
+{
+  "title": "NGIF Loan Guide",
+  "mood": "chill",
+  "facts": [
+    "NGIF Home Loan Guide",
+    "Application form (Form HBL/NGIF/1).",
+    "Agreement on non-judicial stamp paper (Form HBL/NGIF/2).",
+    "Authorisation letter with a passport size photograph of the nominee (Form HBL/NGIF/3).",
+    "Affidavit of the nominee (Form HBL/NGIF/4).",
+    "Latest Statement of Entitlement, duly attested.",
+    "Rank | Maximum loan (Rs lakh) | Interest rate (%) |",
+    "Officer | 25 | 8.5 |",
+    "Sailor | 20 | 8.0 |",
+    "Civilian | 15 | 9.0 |",
+    "Step 1: the member submits the complete file to the unit office.",
+    "Step 2: the unit verifies the documents and forwards the file to NGIF.",
+    "Step 3: NGIF scrutinises the documents.",
+    "Step 4: the loan is sanctioned and paid in instalments against progress of work.",
+    "The loan is repaid in 180 monthly instalments.",
+    "In the last audit, 72 percent of members received their loan within 30 days of applying.",
+    "Applications received: 410 in 2021, 560 in 2022 and 780 in 2023."
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "The NGIF Home Loan Guide explains the documents, limits and process for members.",
+      "title": [
+        "NGIF Home Loan",
+        "Guide"
+      ],
+      "icon": "Lightbulb",
+      "source": "ngif home loan guide"
+    },
+    {
+      "type": "table",
+      "say": "The table shows the maximum loan and interest rate for each rank.",
+      "kicker": "LOAN LIMITS",
+      "header": [
+        "Rank",
+        "Maximum loan (Rs lakh)",
+        "Interest rate (%)"
+      ],
+      "rows": [
+        [
+          "Officer",
+          "25",
+          "8.5"
+        ],
+        [
+          "Sailor",
+          "20",
+          "8.0"
+        ],
+        [
+          "Civilian",
+          "15",
+          "9.0"
+        ]
+      ],
+      "source": "rank maximum loan rs lakh interest rate"
+    },
+    {
+      "type": "diagram",
+      "say": "The diagram shows the flow of a loan file from member to NGIF.",
+      "nodes": [
+        {
+          "icon": "FileText",
+          "label": "Member"
+        },
+        {
+          "icon": "Building",
+          "label": "Unit Office"
+        },
+        {
+          "icon": "Landmark",
+          "label": "NGIF"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": "file"
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "source": "step 1 the member submits the complete file"
+    },
+    {
+      "type": "trend",
+      "say": "Applications received increased each year: 410 in 2021, 560 in 2022 and 780 in 2023.",
+      "series": [
+        {
+          "label": "2021",
+          "value": 410
+        },
+        {
+          "label": "2022",
+          "value": 560
+        },
+        {
+          "label": "2023",
+          "value": 780
+        }
+      ],
+      "unit": "applications",
+      "source": "applications received 410 in 2021 560 in 2022"
+    }
+  ]
+}

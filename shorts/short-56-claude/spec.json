@@ -1,0 +1,84 @@
+{
+  "title": "Claude Setup Guide Online",
+  "mood": "chill",
+  "facts": [
+    "Claude Setup Guide is a tool designed for AI model configuration.",
+    "It provides step-by-step instructions for setting up AI models.",
+    "The guide is regularly updated to include the latest AI model features.",
+    "It supports multiple AI frameworks and models.",
+    "Users can access the guide online for free."
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Claude Setup Guide is a tool designed for AI model configuration.",
+      "source": "Claude Setup Guide is a tool designed for AI model configuration",
+      "title": [
+        "Claude Setup",
+        "Guide Online"
+      ],
+      "icon": "Terminal"
+    },
+    {
+      "type": "steps",
+      "say": "It provides step-by-step instructions for setting up AI models.",
+      "source": "It provides step-by-step instructions for setting up AI models",
+      "cards": [
+        {
+          "icon": "Book",
+          "label": "Guide"
+        },
+        {
+          "icon": "Laptop",
+          "label": "Instructions"
+        },
+        {
+          "icon": "Factory",
+          "label": "Models"
+        }
+      ],
+      "kicker": "setup"
+    },
+    {
+      "type": "ring",
+      "say": "The guide is regularly updated to include the latest AI model features.",
+      "source": "The guide is regularly updated to include the latest AI model features",
+      "percent": 100,
+      "label": "Updated",
+      "kicker": "Regularly"
+    },
+    {
+      "type": "statement",
+      "say": "It supports multiple AI frameworks and models.",
+      "source": "It supports multiple AI frameworks and models",
+      "text": [
+        "It supports multiple",
+        "AI frameworks and",
+        "models."
+      ]
+    },
+    {
+      "type": "diagram",
+      "say": "Users can access the guide online for free.",
+      "source": "Users can access the guide online for free",
+      "nodes": [
+        {
+          "icon": "Globe",
+          "label": "Online"
+        },
+        {
+          "icon": "Key",
+          "label": "Free"
+        }
+      ],
+      "kicker": "free access",
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": "access"
+        }
+      ]
+    }
+  ]
+}

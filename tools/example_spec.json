@@ -1,0 +1,28 @@
+{
+  "title": "The Water Cycle",
+  "mood": "monsoon",
+  "facts": [
+    "The Sun heats water in oceans and lakes, and it rises as vapor.",
+    "Vapor cools high in the air and forms clouds.",
+    "Water falls from clouds as rain or snow.",
+    "Rivers carry the water back to the sea."
+  ],
+  "scenes": [
+    {"type": "hook", "title": ["The water", "cycle"], "icon": "CloudRain",
+     "source": "The Sun heats water in oceans and lakes",
+     "say": "The Sun heats water in oceans and lakes."},
+    {"type": "steps", "kicker": "up",
+     "cards": [{"icon": "Sun", "label": "Sun heats"}, {"icon": "Wind", "label": "Vapor rises"}, {"icon": "Cloud", "label": "Clouds form"}],
+     "source": "Vapor cools high in the air and forms clouds",
+     "say": "Vapor rises, cools high in the air and forms clouds."},
+    {"type": "cycle", "label": "water", "kicker": "round and round",
+     "nodes": [{"icon": "Sun", "label": "Heat"}, {"icon": "Cloud", "label": "Clouds"}, {"icon": "CloudRain", "label": "Rain"}, {"icon": "Droplets", "label": "Sea"}],
+     "source": "Water falls from clouds as rain or snow",
+     "say": "Water falls from clouds as rain or snow."},
+    {"type": "diagram", "kicker": "back down",
+     "nodes": [{"icon": "CloudRain", "label": "Rain"}, {"icon": "Droplet", "label": "Rivers"}, {"icon": "Droplets", "label": "Sea"}],
+     "links": [{"from": 0, "to": 1, "label": "falls"}, {"from": 1, "to": 2, "label": "carry", "tunnel": true}],
+     "source": "Rivers carry the water back to the sea",
+     "say": "Rivers carry the water back to the sea."}
+  ]
+}

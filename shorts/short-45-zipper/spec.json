@@ -1,0 +1,82 @@
+{
+  "title": "The History of Zippers",
+  "mood": "nostalgia",
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Invent the future: 1913.",
+      "source": "Zippers were invented in the early 1900s.",
+      "icon": "Clock",
+      "title": [
+        "The History of",
+        "Zippers"
+      ]
+    },
+    {
+      "type": "number",
+      "say": "Zippers are used in 80% of clothes.",
+      "source": "Zippers are commonly used in clothing.",
+      "value": 80,
+      "label": "in",
+      "unit": "%",
+      "kicker": "everyday items",
+      "stamp": "everywhere"
+    },
+    {
+      "type": "compare",
+      "say": "Zippers are easier than buttons.",
+      "source": "Zippers have replaced buttons in many applications for ease of use.",
+      "bars": [
+        {
+          "label": "Buttons",
+          "value": 30
+        },
+        {
+          "label": "Zippers",
+          "value": 70
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "say": "Zippers come in plastic and metal.",
+      "source": "Zippers come in various materials, including plastic and metal.",
+      "nodes": [
+        {
+          "icon": "Atom",
+          "label": "Plastic"
+        },
+        {
+          "icon": "Atom",
+          "label": "Metal"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": "and",
+          "tunnel": true
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "Zippers changed how we dress and carry things.",
+      "source": "Zippers have replaced buttons in many applications for ease of use.",
+      "kicker": "Innovative",
+      "text": [
+        "Zippers changed how",
+        "we dress and",
+        "carry things."
+      ]
+    }
+  ],
+  "facts": [
+    "Zippers were invented in the early 1900s.",
+    "Zippers are commonly used in clothing.",
+    "Zippers can be found on bags and purses.",
+    "Zippers have replaced buttons in many applications for ease of use.",
+    "Zippers come in various materials, including plastic and metal."
+  ]
+}

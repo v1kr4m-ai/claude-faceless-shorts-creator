@@ -1,0 +1,311 @@
+{
+  "id": "short-57-ngif",
+  "title": "NGIF Loan Guide",
+  "composition": "Short57Ngif",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 26
+  },
+  "voiceStatus": "piper:en_US-ryan-medium",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "The NGIF Home Loan Guide explains the documents, limits and process for members.",
+      "start": 0.4,
+      "end": 4.89,
+      "words": [
+        {
+          "w": "The",
+          "start": 0.4,
+          "end": 0.54
+        },
+        {
+          "w": "NGIF",
+          "start": 0.54,
+          "end": 1.06
+        },
+        {
+          "w": "Home",
+          "start": 1.06,
+          "end": 1.24
+        },
+        {
+          "w": "Loan",
+          "start": 1.24,
+          "end": 1.58
+        },
+        {
+          "w": "Guide",
+          "start": 1.58,
+          "end": 1.76
+        },
+        {
+          "w": "explains",
+          "start": 1.76,
+          "end": 2.14
+        },
+        {
+          "w": "the",
+          "start": 2.14,
+          "end": 2.46
+        },
+        {
+          "w": "documents,",
+          "start": 2.46,
+          "end": 2.88
+        },
+        {
+          "w": "limits",
+          "start": 3.22,
+          "end": 3.42
+        },
+        {
+          "w": "and",
+          "start": 3.42,
+          "end": 3.7
+        },
+        {
+          "w": "process",
+          "start": 3.7,
+          "end": 4.1
+        },
+        {
+          "w": "for",
+          "start": 4.1,
+          "end": 4.34
+        },
+        {
+          "w": "members.",
+          "start": 4.34,
+          "end": 4.62
+        }
+      ]
+    },
+    {
+      "beat": "table",
+      "text": "The table shows the maximum loan and interest rate for each rank.",
+      "start": 5.95,
+      "end": 9.16,
+      "words": [
+        {
+          "w": "The",
+          "start": 5.95,
+          "end": 6.01
+        },
+        {
+          "w": "table",
+          "start": 6.01,
+          "end": 6.23
+        },
+        {
+          "w": "shows",
+          "start": 6.23,
+          "end": 6.49
+        },
+        {
+          "w": "the",
+          "start": 6.49,
+          "end": 6.71
+        },
+        {
+          "w": "maximum",
+          "start": 6.71,
+          "end": 7.11
+        },
+        {
+          "w": "loan",
+          "start": 7.11,
+          "end": 7.51
+        },
+        {
+          "w": "and",
+          "start": 7.51,
+          "end": 7.77
+        },
+        {
+          "w": "interest",
+          "start": 7.77,
+          "end": 8.09
+        },
+        {
+          "w": "rate",
+          "start": 8.09,
+          "end": 8.33
+        },
+        {
+          "w": "for",
+          "start": 8.33,
+          "end": 8.51
+        },
+        {
+          "w": "each",
+          "start": 8.51,
+          "end": 8.69
+        },
+        {
+          "w": "rank.",
+          "start": 8.69,
+          "end": 8.95
+        }
+      ]
+    },
+    {
+      "beat": "diagram",
+      "text": "The diagram shows the flow of a loan file from member to NGIF.",
+      "start": 11.1,
+      "end": 14.71,
+      "words": [
+        {
+          "w": "The",
+          "start": 11.1,
+          "end": 11.18
+        },
+        {
+          "w": "diagram",
+          "start": 11.18,
+          "end": 11.58
+        },
+        {
+          "w": "shows",
+          "start": 11.58,
+          "end": 12.0
+        },
+        {
+          "w": "the",
+          "start": 12.0,
+          "end": 12.26
+        },
+        {
+          "w": "flow",
+          "start": 12.26,
+          "end": 12.54
+        },
+        {
+          "w": "of",
+          "start": 12.54,
+          "end": 12.82
+        },
+        {
+          "w": "a",
+          "start": 12.82,
+          "end": 12.9
+        },
+        {
+          "w": "loan",
+          "start": 12.9,
+          "end": 13.12
+        },
+        {
+          "w": "file",
+          "start": 13.12,
+          "end": 13.54
+        },
+        {
+          "w": "from",
+          "start": 13.54,
+          "end": 13.8
+        },
+        {
+          "w": "member",
+          "start": 13.8,
+          "end": 14.04
+        },
+        {
+          "w": "to",
+          "start": 14.04,
+          "end": 14.24
+        },
+        {
+          "w": "NGIF.",
+          "start": 14.24,
+          "end": 14.58
+        }
+      ]
+    },
+    {
+      "beat": "trend",
+      "text": "Applications received increased each year: 410 in 2021, 560 in 2022 and 780 in 2023.",
+      "start": 16.65,
+      "end": 25.65,
+      "words": [
+        {
+          "w": "Applications",
+          "start": 16.65,
+          "end": 17.285
+        },
+        {
+          "w": "received",
+          "start": 17.285,
+          "end": 17.611
+        },
+        {
+          "w": "increased",
+          "start": 17.611,
+          "end": 18.191
+        },
+        {
+          "w": "each",
+          "start": 18.191,
+          "end": 18.481
+        },
+        {
+          "w": "year:",
+          "start": 18.481,
+          "end": 18.681
+        },
+        {
+          "w": "410",
+          "start": 19.025,
+          "end": 19.588
+        },
+        {
+          "w": "in",
+          "start": 19.588,
+          "end": 19.769
+        },
+        {
+          "w": "2021,",
+          "start": 19.769,
+          "end": 20.585
+        },
+        {
+          "w": "560",
+          "start": 21.093,
+          "end": 21.818
+        },
+        {
+          "w": "in",
+          "start": 21.818,
+          "end": 22.162
+        },
+        {
+          "w": "2022",
+          "start": 22.162,
+          "end": 22.924
+        },
+        {
+          "w": "and",
+          "start": 23.522,
+          "end": 23.541
+        },
+        {
+          "w": "780",
+          "start": 23.541,
+          "end": 24.338
+        },
+        {
+          "w": "in",
+          "start": 24.338,
+          "end": 24.61
+        },
+        {
+          "w": "2023.",
+          "start": 24.61,
+          "end": 25.227
+        }
+      ]
+    }
+  ]
+}

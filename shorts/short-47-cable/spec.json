@@ -1,0 +1,75 @@
+{
+  "title": "USB Power Sync Data",
+  "mood": "chill",
+  "facts": [
+    "Transfers data between computers and external devices.",
+    "Charges portable electronic devices.",
+    "Used in printers for connectivity.",
+    "Can transfer power to devices requiring more than 5V.",
+    "Supports data synchronization between smartphones and computers."
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "say": "Transfers data between computers and external devices.",
+      "source": "Transfers data between computers and external devices",
+      "title": [
+        "USB Power",
+        "Sync Data"
+      ],
+      "icon": "Terminal"
+    },
+    {
+      "type": "statement",
+      "say": "Charges portable electronic devices.",
+      "source": "Charges portable electronic devices",
+      "text": [
+        "Charges portable electronic",
+        "devices."
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "Used in printers for connectivity.",
+      "source": "Used in printers for connectivity",
+      "text": [
+        "Used in printers",
+        "for connectivity."
+      ]
+    },
+    {
+      "type": "diagram",
+      "say": "Can transfer power to devices requiring more than 5V.",
+      "source": "Can transfer power to devices requiring more than 5V",
+      "nodes": [
+        {
+          "icon": "Plug",
+          "label": "USB"
+        },
+        {
+          "icon": "Battery",
+          "label": "Power"
+        }
+      ],
+      "kicker": "power transfer",
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": "transfers",
+          "tunnel": true
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "say": "Supports data synchronization between smartphones and computers.",
+      "source": "Supports data synchronization between smartphones and computers",
+      "text": [
+        "Supports data synchronization",
+        "between smartphones and",
+        "computers."
+      ]
+    }
+  ]
+}
